@@ -44,7 +44,11 @@
   },
   "overrides": {
     "size-sensor": "1.0.3",
-    "image-size": "^2.0.4"
+    "image-size": "^2.0.4",
+    "workbox-build": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.9"
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "~2.5.15",
