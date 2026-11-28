@@ -97,13 +97,6 @@ export const aggregateClusters = ({
         capacityVcpu: coresOf(usablePhysicalCores * cpuRatio),
         capacityRamMib: mib(physicalRamMib * ramRatio),
         mhzPerVcpu: computeMhzPerVcpu(consumedGhz, vcpuAllocated),
-        // CPU Ready aggregates are sourced from the VM-side rollup; absent
-        // VM rows default to the unreported state (null / 0 / false) —
-        // never imply "all healthy" from absence (ADR-0012 §2).
-        meanCpuReadinessPercent: v?.meanCpuReadinessPercent ?? null,
-        maxCpuReadinessPercent: v?.maxCpuReadinessPercent ?? null,
-        vmsAboveReadinessWarning: v?.vmsAboveReadinessWarning ?? 0,
-        readinessAvailable: v?.readinessAvailable ?? false,
       }
     })
     .sort((a, b) => a.cluster.localeCompare(b.cluster))

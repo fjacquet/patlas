@@ -84,36 +84,13 @@ export interface ClusterHostStats {
 
 /**
  * VM-side rollup for one cluster (ported `ClusterVmStats`, active-memory
- * field dropped). Which VMs are summed depends on the `AccountingMode` —
- * `readinessStats` is ALWAYS powered-on-only regardless of mode.
+ * field dropped). Which VMs are summed depends on the `AccountingMode`.
  */
 export interface ClusterVmStats {
   cluster: string
   vmCount: number
   vcpuAllocated: Cores
   vramAllocatedMib: MiB
-  /** Arithmetic mean of `cpuReadinessPercent` across powered-on VMs that
-   *  reported it (percent). `null` when none reported. ADR-0012. */
-  meanCpuReadinessPercent: number | null
-  /** Largest reported `cpuReadinessPercent`, or `null`. */
-  maxCpuReadinessPercent: number | null
-  /** Count of powered-on VMs whose readiness exceeds
-   *  `CONTENTION_THRESHOLDS.warning` (5 %). `0` (never inferred) when
-   *  readiness is unreported. */
-  vmsAboveReadinessWarning: number
-  /** True iff at least one powered-on VM reported a readiness value. */
-  readinessAvailable: boolean
-}
-
-/**
- * One row in the per-cluster top-N CPU Ready annex. `cpuReadinessPercent`
- * is non-null here (only reporting VMs make the list).
- */
-export interface TopReadinessVm {
-  vmName: string
-  cluster: string
-  vcpu: Cores
-  cpuReadinessPercent: number
 }
 
 /**
@@ -174,12 +151,6 @@ export interface ClusterAggregate {
   /** vRAM the cluster can host at the active RAM overcommit factor:
    *  `physicalRamMib × ramRatio` (default 1:1). */
   capacityRamMib: MiB
-
-  // ── CPU Ready / contention (RVTools-only) ─────────────────────────────
-  meanCpuReadinessPercent: number | null
-  maxCpuReadinessPercent: number | null
-  vmsAboveReadinessWarning: number
-  readinessAvailable: boolean
 }
 
 /**
@@ -212,11 +183,6 @@ export interface GlobalSummary {
   vramAllocatedMib: MiB
 
   mhzPerVcpu: number
-
-  /** Estate-wide count of powered-on VMs whose CPU Ready exceeds the
-   *  warning threshold. Sum across reporting clusters; `null` when no
-   *  cluster reports (never collapse absence to 0 — ADR-0012). */
-  vmsAboveReadinessWarning: number | null
 
   // ── DSH-02 datastore totals (NAA-deduped via perDatastore) ────────────
   /** Count of distinct datastore keys (`naa ?? name`) — no double-count. */
@@ -255,7 +221,7 @@ export interface DatastoreAggregate {
  * Per-ESX-host rollup (DSH-01 + Phase-3 inventory tree consumer). `cores`
  * is PHYSICAL cores — `NodeRow` structurally has no threads field so the
  * Moderate-4 bug is type-prevented. `vmCount`/`vcpuAllocated` honor the
- * accounting `mode`; CPU Ready reuses the SHARED `readinessStats`.
+ * accounting `mode`.
  */
 export interface EsxAggregate {
   hostName: string
@@ -270,10 +236,6 @@ export interface EsxAggregate {
   vramAllocatedMib: MiB
   cpuRatio: number
   ramRatio: number
-  meanCpuReadinessPercent: number | null
-  maxCpuReadinessPercent: number | null
-  vmsAboveReadinessWarning: number
-  readinessAvailable: boolean
   /** P5 factual host attributes (plain text; '' when absent — NO lifecycle
    *  verdict, ESXi support-state is Phase 7). */
   model: string

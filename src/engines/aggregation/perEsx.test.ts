@@ -25,7 +25,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   host: 'esx-1',
   vcpu: cores(4),
   vramMib: mib(8192),
-  cpuReadinessPercent: null,
   poweredOn: true,
   powerState: 'poweredOn',
   template: false,
@@ -64,21 +63,6 @@ describe('perEsx', () => {
     expect(cfg.vcpuAllocated as number).toBe(12)
     expect(act.vmCount).toBe(1)
     expect(act.vcpuAllocated as number).toBe(4)
-  })
-
-  it('reuses the shared readinessStats (DRY) — always powered-on-only', () => {
-    const d = first(
-      perEsx(
-        [host({})],
-        [
-          vm({ host: 'esx-1', poweredOn: true, cpuReadinessPercent: 12 }),
-          vm({ host: 'esx-1', poweredOn: false, cpuReadinessPercent: 99 }),
-        ],
-        'active',
-      ),
-    )
-    expect(d.meanCpuReadinessPercent).toBeCloseTo(12)
-    expect(d.readinessAvailable).toBe(true)
   })
 
   it('carries model through verbatim', () => {

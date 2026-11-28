@@ -40,7 +40,6 @@ vi.mock('@/engines/parser', () => ({
           host: 'pve-node-1',
           vcpu: cores(4),
           vramMib: mib(8192),
-          cpuReadinessPercent: null,
           powerState: 'poweredOn' as const,
           template: false,
           poweredOn: true,
@@ -58,7 +57,6 @@ vi.mock('@/engines/parser', () => ({
           host: 'pve-node-1',
           vcpu: cores(2),
           vramMib: mib(4096),
-          cpuReadinessPercent: null,
           powerState: 'poweredOff' as const,
           template: false,
           poweredOn: false,
@@ -76,7 +74,6 @@ vi.mock('@/engines/parser', () => ({
           host: 'pve-node-1',
           vcpu: cores(1),
           vramMib: mib(1024),
-          cpuReadinessPercent: null,
           powerState: 'poweredOn' as const,
           template: false,
           poweredOn: true,
@@ -154,7 +151,6 @@ describe('Proxmox dashboard smoke: drop → buildEstateView → <GlobalDashboard
       expect(screen.queryByRole('heading', { level: 2, name: 'Clusters' })).not.toBeNull()
     })
     expect(screen.queryByRole('heading', { level: 2, name: 'Operating systems' })).not.toBeNull()
-    expect(screen.queryByRole('heading', { level: 2, name: 'CPU Ready' })).not.toBeNull()
 
     // Exactly one cluster row for the single-cluster Proxmox snapshot — the
     // cluster table renders one "Cluster detail" drill button per row.
@@ -163,9 +159,6 @@ describe('Proxmox dashboard smoke: drop → buildEstateView → <GlobalDashboard
 
     // Nodes column header present in the cluster table (DSH-01).
     expect(screen.getAllByText('Nodes').length).toBeGreaterThan(0)
-
-    // CPU Ready estate panel + the gold count label (DSH-05).
-    expect(screen.getAllByText(/Guests > 5% CPU Ready/).length).toBeGreaterThan(0)
 
     // SVG renderer wired (Pitfall 3): every chart host emitted an <svg>, no
     // <canvas> anywhere in the rendered dashboard.

@@ -24,7 +24,6 @@ export function PerClusterColumns({ clusters, onSelectCluster }: PerClusterColum
   const { t, i18n } = useTranslation('dashboard')
   const { t: tRci } = useTranslation('rci')
   const loc = i18n.language
-  const notReported = t('cpuReadyNotReported')
 
   const num =
     'px-3 py-2 text-right font-mono text-sm tabular-nums text-slate-900 dark:text-slate-100'
@@ -47,7 +46,6 @@ export function PerClusterColumns({ clusters, onSelectCluster }: PerClusterColum
               <th className={th}>{t('stats.cpuPct')}</th>
               <th className={th}>{t('stats.ramPct')}</th>
               <th className={th}>{t('stats.vcpuPerCore')}</th>
-              <th className={th}>{t('stats.cpuReadyMean')}</th>
               <th className={th} />
             </tr>
           </thead>
@@ -65,11 +63,6 @@ export function PerClusterColumns({ clusters, onSelectCluster }: PerClusterColum
                 <td className={num}>{fmtPercentValue(c.meanCpuRatio * 100, loc)}</td>
                 <td className={num}>{fmtPercentValue(c.meanRamRatio * 100, loc)}</td>
                 <td className={num}>{fmtRatio(c.vcpuPerPcpu, loc)}</td>
-                <td className={num}>
-                  {c.readinessAvailable && c.meanCpuReadinessPercent !== null
-                    ? fmtPercentValue(c.meanCpuReadinessPercent, loc)
-                    : notReported}
-                </td>
                 <td className="px-3 py-2 text-right">
                   <button
                     type="button"

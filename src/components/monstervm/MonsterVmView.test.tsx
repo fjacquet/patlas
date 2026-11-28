@@ -13,7 +13,6 @@ const vm = (name: string, vcpu: number, vramMib: number) => ({
   host: 'h1',
   vcpu: cores(vcpu),
   vramMib: mib(vramMib),
-  cpuReadinessPercent: null,
   powerState: 'poweredOn' as const,
   template: false,
   poweredOn: true,

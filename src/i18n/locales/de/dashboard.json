@@ -2,8 +2,7 @@
   "sections": {
     "summary": "Bestandsübersicht",
     "clusters": "Cluster",
-    "os": "Betriebssysteme",
-    "cpuReady": "CPU Ready"
+    "os": "Betriebssysteme"
   },
   "accountingMode": {
     "label": "Berechnungsmodus",
@@ -30,9 +29,6 @@
     "cpuPct": "CPU %",
     "ramPct": "RAM %",
     "vcpuPerCore": "vCPU pro physischem Kern",
-    "cpuReadyMean": "CPU Ready (Mittel)",
-    "cpuReadyMax": "CPU Ready (max)",
-    "vmsAboveReady": "Gäste > 5 % CPU Ready",
     "avgVcpu": "Ø vCPU",
     "avgRam": "Ø vRAM",
     "avgDisk": "Ø Speicher",
@@ -49,7 +45,6 @@
     "loading": "Bestand wird aggregiert…",
     "error": "Dieser Snapshot konnte nicht aggregiert werden: {{message}}. Legen Sie die Arbeitsmappe erneut in der Seitenleiste ab."
   },
-  "cpuReadyNotReported": "nicht gemeldet",
   "datastoreNotPerCluster": "nicht pro Cluster verfügbar",
   "capturedAt": "Erfasst am {{date}}"
 }

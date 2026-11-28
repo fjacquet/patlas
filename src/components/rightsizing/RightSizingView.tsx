@@ -43,7 +43,7 @@ const matchesFilter = (r: VmSizing, f: Filter): boolean => {
     case 'undersized':
       return r.flags.cpuUndersized || r.flags.memUndersized
     case 'stressed':
-      return r.flags.memStressed || r.flags.cpuStressed
+      return r.flags.memStressed
     default:
       return true
   }
@@ -141,12 +141,6 @@ export function RightSizingView() {
       header: 'col.swappedMib',
       cell: (c) => mibCell(c.getValue() as number | null),
     },
-    {
-      accessorKey: 'cpuReadinessPercent',
-      id: 'cpuReadinessPercent',
-      header: 'col.cpuReadinessPercent',
-      cell: (c) => pct(c.getValue() as number | null),
-    },
   ]
 
   const chartOption: EChartsOption = {
@@ -160,7 +154,6 @@ export function RightSizingView() {
         t('chart.labels.cpuUnder'),
         t('chart.labels.memUnder'),
         t('chart.labels.memStress'),
-        t('chart.labels.cpuReady'),
       ],
     },
     yAxis: { type: 'value', minInterval: 1 },
@@ -173,7 +166,6 @@ export function RightSizingView() {
           counts.cpuUndersized,
           counts.memUndersized,
           counts.memStressed,
-          counts.cpuStressed,
         ],
       },
     ],

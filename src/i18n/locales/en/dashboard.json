@@ -2,8 +2,7 @@
   "sections": {
     "summary": "Estate summary",
     "clusters": "Clusters",
-    "os": "Operating systems",
-    "cpuReady": "CPU Ready"
+    "os": "Operating systems"
   },
   "accountingMode": {
     "label": "Accounting mode",
@@ -30,9 +29,6 @@
     "cpuPct": "CPU %",
     "ramPct": "RAM %",
     "vcpuPerCore": "vCPU per physical core",
-    "cpuReadyMean": "CPU Ready (mean)",
-    "cpuReadyMax": "CPU Ready (max)",
-    "vmsAboveReady": "Guests > 5% CPU Ready",
     "avgVcpu": "Avg vCPU",
     "avgRam": "Avg RAM",
     "avgDisk": "Avg disk",
@@ -49,7 +45,6 @@
     "loading": "Aggregating the estate…",
     "error": "This snapshot could not be aggregated: {{message}}. Try re-dropping the workbook in the sidebar."
   },
-  "cpuReadyNotReported": "not reported",
   "datastoreNotPerCluster": "not available per cluster",
   "capturedAt": "Captured {{date}}"
 }

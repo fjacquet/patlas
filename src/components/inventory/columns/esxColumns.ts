@@ -1,6 +1,6 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import type { EsxAggregate } from '@/types/estate'
-import { fmtGhz, fmtGhzValue, fmtInt, fmtMemMb, fmtPercentValue, fmtRatio } from '@/utils/format'
+import { fmtGhz, fmtGhzValue, fmtInt, fmtMemMb, fmtRatio } from '@/utils/format'
 
 /**
  * INV-03 ESX table column definitions — consume `EstateView.hosts`
@@ -91,30 +91,6 @@ export const esxColumns: ColumnDef<EsxAggregate>[] = [
     id: 'ramRatio',
     header: 'inventory.col.ramRatio',
     cell: (ctx) => fmtRatio(ctx.getValue<number>()),
-  },
-  {
-    accessorKey: 'meanCpuReadinessPercent',
-    id: 'meanCpuReadinessPercent',
-    header: 'inventory.col.meanCpuReadinessPercent',
-    cell: (ctx) => {
-      const v = ctx.getValue<number | null>()
-      return ctx.row.original.readinessAvailable && v != null ? fmtPercentValue(v) : '—'
-    },
-  },
-  {
-    accessorKey: 'maxCpuReadinessPercent',
-    id: 'maxCpuReadinessPercent',
-    header: 'inventory.col.maxCpuReadinessPercent',
-    cell: (ctx) => {
-      const v = ctx.getValue<number | null>()
-      return ctx.row.original.readinessAvailable && v != null ? fmtPercentValue(v) : '—'
-    },
-  },
-  {
-    accessorKey: 'vmsAboveReadinessWarning',
-    id: 'vmsAboveReadinessWarning',
-    header: 'inventory.col.vmsAboveReadinessWarning',
-    cell: (ctx) => (ctx.row.original.readinessAvailable ? fmtInt(ctx.getValue<number>()) : '—'),
   },
   {
     accessorKey: 'model',

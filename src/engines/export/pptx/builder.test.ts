@@ -23,7 +23,6 @@ import { chartToSvg } from '../html/renderCharts'
 import { buildPptx } from './builder'
 import { chartSvgToPng } from './primitives/chartSvg'
 import { addBackupCoverageSlide } from './slides/backupCoverageSlide'
-import type { ContentionRow } from './slides/contentionAnnex'
 import { addFsFillSlide } from './slides/fsFillSlide'
 
 // node-fs wasm bytes for producing a real network PNG (mirrors chartSvg.test).
@@ -40,7 +39,6 @@ const vmRow = (c: number): GuestRow => ({
   host: `h${c}`,
   vcpu: cores(4),
   vramMib: mib(8192),
-  cpuReadinessPercent: null,
   poweredOn: true,
   powerState: 'poweredOn',
   template: false,
@@ -229,13 +227,6 @@ describe('buildPptx — golden structural snapshot', () => {
     expect(two.trends).not.toBeNull()
     const abTwo = await buildPptx(two.view, two.trends, strings, 'en')
     expect(slideCount(abTwo)).toBe(14) // +1 trends
-
-    // + conditional contention annex
-    const rows: ContentionRow[] = [{ cluster: 'C0', cpuReadyPct: 3.2 }]
-    const abAnnex = await buildPptx(two.view, two.trends, strings, 'en', {
-      contentionRows: rows,
-    })
-    expect(slideCount(abAnnex)).toBe(15) // +1 annex
   })
 
   it('P-RS: a view WITH usage data adds exactly one right-sizing slide', async () => {

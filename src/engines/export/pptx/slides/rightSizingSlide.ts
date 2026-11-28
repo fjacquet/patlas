@@ -52,7 +52,6 @@ export function addRightSizingSlide(
     { label: strings['rs.cpuUnder'] ?? 'CPU under', value: sizing.counts.cpuUndersized },
     { label: strings['rs.memUnder'] ?? 'Mem under', value: sizing.counts.memUndersized },
     { label: strings['rs.memStress'] ?? 'Mem stress', value: sizing.counts.memStressed },
-    { label: strings['rs.cpuStress'] ?? 'CPU ready', value: sizing.counts.cpuStressed },
   ]
 
   const captionBandH = 0.4

@@ -2,8 +2,7 @@
   "sections": {
     "summary": "Riepilogo del parco",
     "clusters": "Cluster",
-    "os": "Sistemi operativi",
-    "cpuReady": "CPU Ready"
+    "os": "Sistemi operativi"
   },
   "accountingMode": {
     "label": "Modalità di conteggio",
@@ -30,9 +29,6 @@
     "cpuPct": "CPU %",
     "ramPct": "RAM %",
     "vcpuPerCore": "vCPU per core fisico",
-    "cpuReadyMean": "CPU Ready (media)",
-    "cpuReadyMax": "CPU Ready (max)",
-    "vmsAboveReady": "Ospiti > 5% CPU Ready",
     "avgVcpu": "vCPU medie",
     "avgRam": "vRAM media",
     "avgDisk": "Disco medio",
@@ -49,7 +45,6 @@
     "loading": "Aggregazione del parco…",
     "error": "Impossibile aggregare questo snapshot: {{message}}. Riprova trascinando di nuovo la cartella di lavoro nella barra laterale."
   },
-  "cpuReadyNotReported": "non riportato",
   "datastoreNotPerCluster": "non disponibile per cluster",
   "capturedAt": "Acquisito il {{date}}"
 }

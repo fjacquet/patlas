@@ -33,7 +33,6 @@ export const emptySummary: GlobalSummary = Object.freeze({
   vcpuAllocated: coresOf(0),
   vramAllocatedMib: mib(0),
   mhzPerVcpu: 0,
-  vmsAboveReadinessWarning: null,
   datastoreCount: 0,
   totalStorageMib: mib(0),
 })
@@ -72,14 +71,6 @@ export const aggregateGlobals = (
   const vcpuAllocated = sum(clusters.map((c) => c.vcpuAllocated as number))
   const vramAllocatedMib = sum(clusters.map((c) => c.vramAllocatedMib as number))
 
-  // CPU Ready estate rollup (ADR-0012 §7). null when zero clusters
-  // report — mirrors the never-collapse-absence-to-0 contract.
-  const reportingReadiness = clusters.filter((c) => c.readinessAvailable)
-  const vmsAboveReadinessWarning =
-    reportingReadiness.length === 0
-      ? null
-      : reportingReadiness.reduce((acc, c) => acc + c.vmsAboveReadinessWarning, 0)
-
   // Capacity-weighted (ADR-0011). Divisor is the physical capacity sum.
   const meanCpuRatio = physicalGhz <= 0 ? 0 : consumedGhz / physicalGhz
   const meanRamRatio = physicalRamMib <= 0 ? 0 : consumedRamMib / physicalRamMib
@@ -104,7 +95,6 @@ export const aggregateGlobals = (
     vcpuAllocated: coresOf(vcpuAllocated),
     vramAllocatedMib: mib(vramAllocatedMib),
     mhzPerVcpu,
-    vmsAboveReadinessWarning,
     datastoreCount,
     totalStorageMib,
   }

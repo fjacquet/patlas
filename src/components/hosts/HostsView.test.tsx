@@ -23,7 +23,6 @@ const snapshot = (): Snapshot =>
         host: 'esx-1',
         vcpu: cores(2),
         vramMib: mib(4096),
-        cpuReadinessPercent: null,
         poweredOn: true,
         powerState: 'poweredOn',
         template: false,

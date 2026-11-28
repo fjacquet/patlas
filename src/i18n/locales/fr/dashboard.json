@@ -2,8 +2,7 @@
   "sections": {
     "summary": "Synthèse du parc",
     "clusters": "Clusters",
-    "os": "Systèmes d'exploitation",
-    "cpuReady": "CPU Ready"
+    "os": "Systèmes d'exploitation"
   },
   "accountingMode": {
     "label": "Mode de comptabilisation",
@@ -30,9 +29,6 @@
     "cpuPct": "CPU %",
     "ramPct": "RAM %",
     "vcpuPerCore": "vCPU par cœur physique",
-    "cpuReadyMean": "CPU Ready (moy.)",
-    "cpuReadyMax": "CPU Ready (max)",
-    "vmsAboveReady": "Invités > 5 % CPU Ready",
     "avgVcpu": "vCPU moy.",
     "avgRam": "vRAM moy.",
     "avgDisk": "Disque moy.",
@@ -49,7 +45,6 @@
     "loading": "Agrégation du parc…",
     "error": "Cet instantané n'a pas pu être agrégé : {{message}}. Réessayez en redéposant le classeur dans la barre latérale."
   },
-  "cpuReadyNotReported": "non communiqué",
   "datastoreNotPerCluster": "non disponible par cluster",
   "capturedAt": "Capturé le {{date}}"
 }

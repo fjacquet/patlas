@@ -39,8 +39,7 @@
       "memOver": "Mem sopra",
       "cpuUnder": "CPU sotto",
       "memUnder": "Mem sotto",
-      "memStress": "Pressione mem",
-      "cpuReady": "CPU ready"
+      "memStress": "Pressione mem"
     }
   }
 }

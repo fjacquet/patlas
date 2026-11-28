@@ -25,7 +25,6 @@ const globals: GlobalSummary = {
   vcpuAllocated: cores(144),
   vramAllocatedMib: mib(1_572_864),
   mhzPerVcpu: 1600,
-  vmsAboveReadinessWarning: 0,
   datastoreCount: 3,
   totalStorageMib: mib(10_485_760),
 }

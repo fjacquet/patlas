@@ -6,7 +6,6 @@ import { selectActiveSnapshot, useSnapshotStore } from '@/store/snapshotStore'
 import type { AccountingMode } from '@/types/estate'
 import { ClusterDetail } from '../cluster/ClusterDetail'
 import { AccountingModeToggle } from './AccountingModeToggle'
-import { CpuReadyPanel } from './CpuReadyPanel'
 import { GlobalSummaryCard } from './GlobalSummaryCard'
 import { OperationalInsights } from './OperationalInsights'
 import { OsBreakdownDonut } from './OsBreakdownDonut'
@@ -45,7 +44,7 @@ function DashboardError({ error }: FallbackProps) {
  *
  * Layout per UI-SPEC §Layout Contract with `gap-6` region rhythm: toolbar
  * (title + AccountingModeToggle, top-right) → GlobalSummaryCard →
- * OsBreakdownDonut → PerClusterColumns (horizontal scroll) → CpuReadyPanel.
+ * OsBreakdownDonut → PerClusterColumns (horizontal scroll).
  */
 export function GlobalDashboard() {
   const { t, i18n } = useTranslation('dashboard')
@@ -108,7 +107,6 @@ export function GlobalDashboard() {
             onSelectCluster={setSelectedCluster}
             trends={view.trends}
           />
-          <CpuReadyPanel globals={view.globals} clusters={view.clusters} />
         </div>
       </ErrorBoundary>
     </main>

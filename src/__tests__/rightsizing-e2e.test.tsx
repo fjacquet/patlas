@@ -95,7 +95,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
       host,
       vcpu: cores(vcpuN),
       vramMib: mib(vramN),
-      cpuReadinessPercent: null,
       powerState,
       template: false,
       poweredOn: !poweredOff,
