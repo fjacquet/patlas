@@ -113,7 +113,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
     proxmoxHaStatus: [],
     proxmoxBackupJobs: [],
     storages: [],
-    vpartition: [],
     nodeInterfaces: [],
 
     vmNics: [],

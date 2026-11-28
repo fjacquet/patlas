@@ -57,15 +57,6 @@ const snapshot = (): Snapshot =>
         clusterName: 'CL_1',
       },
     ],
-    vpartition: [
-      {
-        vmName: 'vm-1',
-        disk: '/',
-        capacityMib: mib(1000),
-        consumedMib: mib(990),
-        freeMib: mib(10),
-      },
-    ],
     nodeInterfaces: [],
 
     vmNics: [],
@@ -84,8 +75,8 @@ describe('StorageView (D-05..D-08)', () => {
     expect(screen.getByText('Consumption')).not.toBeNull()
     expect(screen.getByText('Capacity')).not.toBeNull()
     expect(screen.getByText('Storage')).not.toBeNull()
-    // factual alerts count line (no verdict / no colour) — default fs 90 %
-    expect(screen.getByText(/partitions ≥ 90% used/)).not.toBeNull()
+    // factual alerts count line (no verdict / no colour) — default datastore 85 %
+    expect(screen.getByText(/storages > 85% used/)).not.toBeNull()
   })
 
   it('switches the lens via the toggle (aria-pressed flips)', async () => {
@@ -100,9 +91,9 @@ describe('StorageView (D-05..D-08)', () => {
   it('editing a threshold updates the factual count line (no second useMemo)', async () => {
     useSnapshotStore.getState().addSnapshot(snapshot())
     render(<StorageView />)
-    const fs = screen.getByLabelText('Filesystem used %')
+    const fs = screen.getByLabelText('Storage used %')
     await userEvent.clear(fs)
     await userEvent.type(fs, '50')
-    expect(screen.getByText(/partitions ≥ 50% used/)).not.toBeNull()
+    expect(screen.getByText(/storages > 50% used/)).not.toBeNull()
   })
 })

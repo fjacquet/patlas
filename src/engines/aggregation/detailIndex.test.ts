@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { cores, mib } from '@/engines/units'
 import type { DatastoreAggregate } from '@/types/estate'
 import type { GuestRow } from '@/types/guest'
-import type { StorageRow, VmNicRow, VPartitionRow } from '@/types/snapshot'
+import type { StorageRow, VmNicRow } from '@/types/snapshot'
 import { buildDatastoreDetail, buildVmDetail } from './detailIndex'
 import type { VsanRelinkResult } from './vsanRelink'
 
@@ -61,15 +61,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   ...over,
 })
 
-const part = (over: Partial<VPartitionRow>): VPartitionRow => ({
-  vmName: 'vm-1',
-  disk: '/',
-  capacityMib: mib(1000),
-  consumedMib: mib(950),
-  freeMib: mib(50),
-  ...over,
-})
-
 /** Two VmNicRow entries for 'vm-1' on the same bridge → deduplicate to 1 bridge entry. */
 const nicRow = (over: Partial<VmNicRow>): VmNicRow => ({
   node: 'pve-1',
@@ -93,7 +84,7 @@ describe('buildDatastoreDetail (LC-4)', () => {
       [dsAgg({ key: 'DS_A', name: 'DS_A', usedRatio: 0.9 })],
       [dsRow({ name: 'DS_A', naa: null, hosts: '3' })],
       vsan,
-      { fsUsedPct: 90, dsUsedPct: 85, luUsedPct: 85 },
+      { dsUsedPct: 85, luUsedPct: 85 },
     )
     const d = out.get('DS_A')
     expect(d?.vms).toEqual(['vm-1', 'vm-2'])
@@ -107,7 +98,7 @@ describe('buildDatastoreDetail (LC-4)', () => {
       [dsAgg({ key: 'DS_A', name: 'DS_A' })],
       [dsRow({ naa: null, name: 'DS_A', hosts: '' })],
       NO_VSAN,
-      { fsUsedPct: 90, dsUsedPct: 85, luUsedPct: 85 },
+      { dsUsedPct: 85, luUsedPct: 85 },
     )
     expect(out.get('DS_A')?.hostCount).toBeNull()
     expect(out.get('DS_A')?.vms).toEqual([])
@@ -115,35 +106,21 @@ describe('buildDatastoreDetail (LC-4)', () => {
 })
 
 describe('buildVmDetail (LC-4)', () => {
-  it('projects partitions with the factual fs flag, bridges, and the path datastore', () => {
-    const out = buildVmDetail(
-      {
-        guests: [vm({})],
-        vpartition: [
-          part({ consumedMib: mib(950) }),
-          part({ disk: '/var', consumedMib: mib(100) }),
-        ],
-        // Two NIC rows on the same bridge → deduped to 1 bridge entry.
-        vmNics: [nicRow({}), nicRow({})],
-      },
-      { fsUsedPct: 90, dsUsedPct: 85, luUsedPct: 85 },
-    )
+  it('projects bridges (deduped) and the path datastore', () => {
+    // Two NIC rows on the same bridge → deduped to 1 bridge entry.
+    const out = buildVmDetail({ guests: [vm({})], vmNics: [nicRow({}), nicRow({})] })
     const d = out.get('vm-1')
-    expect(d?.partitions).toHaveLength(2)
-    expect(d?.partitions[0]?.flagged).toBe(true) // 95% ≥ 90
-    expect(d?.partitions[1]?.flagged).toBe(false) // 10%
-    expect(d?.bridges).toHaveLength(1) // deduped
+    expect(d?.bridges).toHaveLength(1)
     expect(d?.datastores).toEqual(['DS_A'])
     expect(d?.os).toBe('RHEL 8')
   })
 
-  it('empty partition/bridge lists when none reference the VM (em-dash upstream)', () => {
-    const out = buildVmDetail(
-      { guests: [vm({ vmName: 'lonely', path: 'no-bracket' })], vpartition: [], vmNics: [] },
-      { fsUsedPct: 90, dsUsedPct: 85, luUsedPct: 85 },
-    )
+  it('empty bridge/datastore lists when none reference the VM (em-dash upstream)', () => {
+    const out = buildVmDetail({
+      guests: [vm({ vmName: 'lonely', path: 'no-bracket' })],
+      vmNics: [],
+    })
     const d = out.get('lonely')
-    expect(d?.partitions).toEqual([])
     expect(d?.bridges).toEqual([])
     expect(d?.datastores).toEqual([])
   })

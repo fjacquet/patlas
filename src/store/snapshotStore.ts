@@ -177,7 +177,6 @@ export const useSnapshotStore = create<SnapshotState>((set) => ({
         nodes: [],
         vmUsage: [],
         storages: [],
-        vpartition: [],
         nodeInterfaces: [],
 
         vmNics: [],

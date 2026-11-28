@@ -1,13 +1,9 @@
 {
   "config": {
     "heading": "Schwellenwerte",
-    "fs": "Dateisystem belegt %",
     "ds": "Speicher belegt %",
     "lu": "LU belegt %",
-    "echo": "Dateisystem ≥ {{fs}} % · Speicher > {{ds}} % · LU > {{lu}} %"
-  },
-  "fs": {
-    "count": "{{count}} Partitionen ≥ {{pct}} % belegt"
+    "echo": "Speicher > {{ds}} % · LU > {{lu}} %"
   },
   "ds": {
     "count": "{{count}} Speicher > {{pct}} % belegt"

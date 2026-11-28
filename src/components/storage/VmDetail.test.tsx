@@ -16,16 +16,6 @@ const entry = (over: Partial<VmDetailEntry> = {}): VmDetailEntry => ({
   provisionedMib: mib(40_960),
   inUseMib: mib(20_480),
   poweredOn: true,
-  partitions: [
-    { disk: '/', capacityMib: mib(1000), consumedMib: mib(950), freeMib: mib(50), flagged: true },
-    {
-      disk: '/var',
-      capacityMib: mib(500),
-      consumedMib: mib(100),
-      freeMib: mib(400),
-      flagged: false,
-    },
-  ],
   bridges: [{ bridge: 'vmbr0', tag: '10' }],
   datastores: ['DS_A'],
   ...over,
@@ -36,10 +26,9 @@ describe('VmDetail (LC-4)', () => {
     await i18n.changeLanguage('en')
   })
 
-  it('renders the VM title, partitions, bridges and datastores', () => {
+  it('renders the VM title, bridges and datastores', () => {
     render(<VmDetail detail={entry()} onBack={() => {}} />)
     expect(screen.getByText(/vm-1/)).not.toBeNull()
-    expect(screen.getByText('/')).not.toBeNull()
     expect(screen.getByText(/vmbr0 \(10\)/)).not.toBeNull()
     expect(screen.getByText('DS_A')).not.toBeNull()
   })
@@ -51,20 +40,8 @@ describe('VmDetail (LC-4)', () => {
     expect(onBack).toHaveBeenCalledOnce()
   })
 
-  it('flags only the over-line partition with the gold marker, no status colour', () => {
-    const { container } = render(<VmDetail detail={entry()} onBack={() => {}} />)
-    expect(container.querySelectorAll('.bg-accent-500\\/15')).toHaveLength(1)
-    // Built at runtime — no literal status-colour token in source.
-    expect(container.querySelector(`[class*="util-${'high'}"]`)).toBeNull()
-  })
-
-  it('renders the em-dash for empty partition/bridge/datastore lists', () => {
-    render(
-      <VmDetail
-        detail={entry({ partitions: [], bridges: [], datastores: [] })}
-        onBack={() => {}}
-      />,
-    )
+  it('renders the em-dash for empty bridge/datastore lists', () => {
+    render(<VmDetail detail={entry({ bridges: [], datastores: [] })} onBack={() => {}} />)
     expect(screen.getAllByText('—').length).toBeGreaterThan(0)
   })
 })

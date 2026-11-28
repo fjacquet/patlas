@@ -77,7 +77,6 @@ const snap = (over: Partial<Snapshot> & { id: string }): Snapshot => ({
       clusterName: 'C1',
     },
   ],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],
@@ -152,10 +151,7 @@ describe('buildTrendSeries', () => {
     const c = snap({ id: 'c', capturedAt: new Date('2026-03-20') })
     const out = buildTrendSeries([a, b, c], 'active', {})
     expect(out?.points[0]?.metadata).toEqual(
-      expect.arrayContaining([
-        { vCenterLabel: 'vc-a' },
-        { vCenterLabel: 'vc-b' },
-      ]),
+      expect.arrayContaining([{ vCenterLabel: 'vc-a' }, { vCenterLabel: 'vc-b' }]),
     )
     expect(out?.points[0]?.metadata).toHaveLength(2)
   })

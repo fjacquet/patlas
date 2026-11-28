@@ -59,7 +59,6 @@ const snapshot = (id: string): Snapshot => ({
     },
   ],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],

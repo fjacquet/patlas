@@ -39,7 +39,6 @@
     "vcpu": "vCPU",
     "vram": "vRAM",
     "disks": "Disks",
-    "partitions": "Partitions",
     "bridges": "Bridges",
     "switches": "Switches",
     "datastores": "Storages"

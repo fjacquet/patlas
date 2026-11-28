@@ -76,7 +76,6 @@ self.onmessage = (e: MessageEvent<ParseRequest>) => {
       proxmoxDisks: bundle.proxmoxDisks,
       proxmoxTasks: bundle.proxmoxTasks,
       storages: bundle.storages,
-      vpartition: [],
       nodeInterfaces: bundle.nodeInterfaces,
       vmNics: bundle.vmNics,
       proxmoxIssues: bundle.proxmoxIssues,

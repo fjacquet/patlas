@@ -42,7 +42,6 @@ const insights: OperationalInsights = {
   inUseMib: mib(2_097_152),
   totalPhysicalCores: cores(96),
   totalHostMemoryMib: mib(2_097_152),
-  guestUsedMib: null,
   usedStorageMib: mib(2_097_152),
 }
 

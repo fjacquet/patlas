@@ -28,7 +28,6 @@ describe('cluster health acceptance (real report)', () => {
       nodes: bundle.nodes,
       vmUsage: bundle.vmUsage,
       storages: bundle.storages,
-      vpartition: [],
       nodeInterfaces: [],
 
       vmNics: [],

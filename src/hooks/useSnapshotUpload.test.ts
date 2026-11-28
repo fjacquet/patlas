@@ -28,7 +28,6 @@ const okPayload = (filename: string) => ({
     guests: [],
     nodes: [],
     storages: [],
-    vpartition: [],
     parseErrors: [],
   },
   warnings: [],

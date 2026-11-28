@@ -58,31 +58,6 @@ export function VmDetail({ detail: d, onBack }: VmDetailProps) {
             <Row label={t('detail.inUse')} value={fmtMemMb(d.inUseMib as number, loc)} />
           </div>
           <div className="overflow-hidden">
-            <p className="pb-1 text-sm text-slate-600 dark:text-slate-400">
-              {t('detail.partitions')}
-            </p>
-            {d.partitions.length === 0 ? (
-              <p className="text-[12px] text-slate-500 dark:text-slate-400">{na}</p>
-            ) : (
-              d.partitions.map((p) => (
-                <div
-                  key={p.disk}
-                  className={`flex items-baseline justify-between gap-3 border-b border-slate-100 py-1.5 dark:border-surface-800 ${
-                    p.flagged ? 'border-l-2 border-l-accent-500 bg-accent-500/15 pl-2' : ''
-                  }`}
-                >
-                  <span className="break-words text-sm text-slate-600 dark:text-slate-400">
-                    {p.disk}
-                  </span>
-                  <span className="font-mono text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                    {fmtMemMb(p.consumedMib as number, loc)} /{' '}
-                    {fmtMemMb(p.capacityMib as number, loc)}
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-          <div className="overflow-hidden">
             <p className="pb-1 text-sm text-slate-600 dark:text-slate-400">{t('detail.bridges')}</p>
             <p className="break-words pb-2 text-[12px] font-normal text-slate-500 dark:text-slate-400">
               {d.bridges.length === 0

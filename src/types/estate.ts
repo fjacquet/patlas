@@ -686,16 +686,7 @@ export interface OperationalInsights {
   inUseMib: MiB
   totalPhysicalCores: Cores
   totalHostMemoryMib: MiB
-  /** In-guest disk used. `null` when no vPartition data (factual, not 0). */
-  guestUsedMib: MiB | null
-  /**
-   * Headline "used storage" — the LiveOptics-comparable figure. Equals
-   * `guestUsedMib` (in-guest used, from vPartition) when guest data is
-   * present, else falls back to `inUseMib` (datastore-committed, incl.
-   * .vswp + snapshots) so it is never blank. NOT a new measurement — a
-   * pick between two already-summed columns (KISS/DRY). The storageByX
-   * treemap / per-datastore rollups deliberately stay on `inUseMib`.
-   */
+  /** Headline "used storage": the summed in-use column (datastore-committed). */
   usedStorageMib: MiB
 }
 
@@ -731,15 +722,6 @@ export interface DatastoreDetailEntry {
   luFlagged: boolean
 }
 
-/** P9 LC-4 per-VM partition row (factual flag marker, no verdict). */
-export interface VmPartitionEntry {
-  disk: string
-  capacityMib: MiB
-  consumedMib: MiB
-  freeMib: MiB
-  flagged: boolean
-}
-
 /**
  * P9 LC-4 per-VM drill projection. Calculated upstream in the single
  * `buildEstateView` pass; not-derivable lists are empty (caller renders
@@ -755,7 +737,6 @@ export interface VmDetailEntry {
   provisionedMib: MiB
   inUseMib: MiB
   poweredOn: boolean
-  partitions: VmPartitionEntry[]
   bridges: { bridge: string; tag: string }[]
   datastores: string[]
 }

@@ -25,7 +25,6 @@ import type { FsFillRisk } from './fsFillRisk'
 import { computeFsFillRisk, FS_FILL_DEFAULT_THRESHOLD } from './fsFillRisk'
 import { aggregateGlobals, emptySummary } from './globals'
 import { computeGovernance } from './governance'
-import { aggregateGuestData, type GuestData } from './guestData'
 import { computeMonsters, DEFAULT_MONSTER_THRESHOLDS, type MonsterThresholds } from './monsterVm'
 import { networkRollup } from './network'
 import { classifyOsFamily } from './osFamily'
@@ -145,9 +144,9 @@ export function buildEstateView(
   const network = networkRollup(merged)
   const topology = buildTopology(merged)
   const thresholds = opts?.thresholds ?? DEFAULT_THRESHOLDS
-  const flags = computeThresholdFlags(merged.vpartition, datastores, thresholds)
+  const flags = computeThresholdFlags(datastores, thresholds)
   const datastoreDetail = buildDatastoreDetail(datastores, merged.storages, vsan, thresholds)
-  const vmDetail = buildVmDetail(merged, thresholds)
+  const vmDetail = buildVmDetail(merged)
 
   // OS breakdown — global + per-cluster. `other` is always present even
   // at 0 (a real, visible donut bucket). The accounting mode does not
@@ -182,7 +181,6 @@ export function buildEstateView(
 
   // ── P5 operational insights (RCI) — estate + per-cluster, all
   // calculated from parsed columns; runs in THIS single pass (no memo).
-  const gd = aggregateGuestData(merged.vpartition, merged.guests)
   interface Acc {
     on: number
     off: number
@@ -217,7 +215,6 @@ export function buildEstateView(
       vcpuPerPcpu: number
     },
     a: Acc,
-    guest: GuestData | null,
   ): OperationalInsights => ({
     overcommitVcpuPerPcpu: s.vcpuPerPcpu,
     avgCpuPct: s.meanCpuRatio * 100,
@@ -230,10 +227,7 @@ export function buildEstateView(
     inUseMib: mib(a.inuse),
     totalPhysicalCores: cores(s.physicalCores),
     totalHostMemoryMib: mib(s.physicalRamMib),
-    guestUsedMib: guest ? guest.consumedMib : null,
-    // Headline used storage: in-guest used when reported, else committed
-    // (`a.inuse`) so it never goes blank (LiveOptics-comparable; D-quick).
-    usedStorageMib: mib(guest ? (guest.consumedMib as number) : a.inuse),
+    usedStorageMib: mib(a.inuse),
   })
   const operationalInsights = insightsOf(
     {
@@ -244,12 +238,10 @@ export function buildEstateView(
       vcpuPerPcpu: globals.vcpuPerPcpu,
     },
     estAcc,
-    gd.estate,
   )
   const clusterInsights = new Map<string, OperationalInsights>()
   const clusterDetail = new Map<string, ClusterDetail>()
   for (const c of clusters) {
-    const guest = gd.estate === null ? null : (gd.byCluster.get(c.cluster) ?? null)
     const ins = insightsOf(
       {
         meanCpuRatio: c.meanCpuRatio,
@@ -259,7 +251,6 @@ export function buildEstateView(
         vcpuPerPcpu: c.vcpuPerPcpu,
       },
       accBy.get(c.cluster) ?? zero(),
-      guest,
     )
     clusterInsights.set(c.cluster, ins)
     clusterDetail.set(c.cluster, { aggregate: c, insights: ins })
@@ -416,7 +407,6 @@ const EMPTY_INSIGHTS: OperationalInsights = Object.freeze({
   inUseMib: mib(0),
   totalPhysicalCores: cores(0),
   totalHostMemoryMib: mib(0),
-  guestUsedMib: null,
   usedStorageMib: mib(0),
 })
 
@@ -481,10 +471,9 @@ const EMPTY_NETWORK = Object.freeze({
 })
 
 const EMPTY_FLAGS = Object.freeze({
-  fsFlagged: Object.freeze([]) as never[],
   dsFlagged: Object.freeze([]) as never[],
   luFlagged: Object.freeze([]) as never[],
-  counts: Object.freeze({ fs: 0, ds: 0, lu: 0 }),
+  counts: Object.freeze({ ds: 0, lu: 0 }),
 })
 
 const EMPTY_SIZING = Object.freeze({

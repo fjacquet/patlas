@@ -40,25 +40,6 @@ export function ThresholdConfig() {
 
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
         <label className="flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
-          {t('config.fs')}
-          <input
-            type="number"
-            min={PCT_MIN}
-            max={PCT_MAX}
-            step={PCT_STEP}
-            value={thresholds.fsUsedPct}
-            onChange={(e) =>
-              setThresholds({
-                ...thresholds,
-                fsUsedPct: safeNum(e.target.value, thresholds.fsUsedPct),
-              })
-            }
-            aria-label={t('config.fs')}
-            className="h-9 w-20 rounded border border-slate-200 bg-white px-2 font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-surface-700 dark:bg-surface-900 dark:text-slate-100"
-          />
-        </label>
-
-        <label className="flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
           {t('config.ds')}
           <input
             type="number"
@@ -99,7 +80,6 @@ export function ThresholdConfig() {
 
       <p className="text-[12px] font-normal text-slate-500 dark:text-slate-400">
         {t('config.echo', {
-          fs: thresholds.fsUsedPct,
           ds: thresholds.dsUsedPct,
           lu: thresholds.luUsedPct,
         })}

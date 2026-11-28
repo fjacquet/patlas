@@ -10,7 +10,6 @@ import type {
   StorageRow,
   VmNicRow,
   VmUsageRow,
-  VPartitionRow,
 } from '@/types'
 
 /**
@@ -119,14 +118,6 @@ export const StorageRowSchema: z.ZodType<StorageRow> = z.object({
   // Empty string allowed — a host-local datastore has no cluster. Do NOT
   // .min(1)/require: that would drop legitimately cluster-less rows.
   clusterName: z.string().trim(),
-})
-
-export const VPartitionRowSchema: z.ZodType<VPartitionRow> = z.object({
-  vmName: z.string().trim().min(1),
-  disk: z.string().trim(),
-  capacityMib: MibSchema,
-  consumedMib: MibSchema,
-  freeMib: MibSchema,
 })
 
 export const NodeInterfaceRowSchema: z.ZodType<NodeInterfaceRow> = z.object({

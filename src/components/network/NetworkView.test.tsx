@@ -70,7 +70,6 @@ const snapshot = (withNetwork: boolean, networkSvg?: string | null): Snapshot =>
     guests: [baseVm],
     nodes: [],
     storages: [],
-    vpartition: [],
     nodeInterfaces: withNetwork ? [ethIface] : [],
     vmNics: withNetwork ? [nic] : [],
     parseErrors: [],

@@ -1,13 +1,9 @@
 {
   "config": {
     "heading": "Thresholds",
-    "fs": "Filesystem used %",
     "ds": "Storage used %",
     "lu": "LU used %",
-    "echo": "Filesystem ≥ {{fs}}% · Storage > {{ds}}% · LU > {{lu}}%"
-  },
-  "fs": {
-    "count": "{{count}} partitions ≥ {{pct}}% used"
+    "echo": "Storage > {{ds}}% · LU > {{lu}}%"
   },
   "ds": {
     "count": "{{count}} storages > {{pct}}% used"

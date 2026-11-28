@@ -87,7 +87,6 @@ const snap = (id: string, nClusters: number, capturedAt: Date): Snapshot => ({
   proxmoxHaStatus: [],
   proxmoxBackupJobs: [],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],

@@ -26,7 +26,6 @@ const snap = (proxmoxSnapshots: Snapshot['proxmoxSnapshots'] = []): Snapshot =>
     proxmoxHaStatus: [],
     proxmoxBackupJobs: [],
     storages: [],
-    vpartition: [],
     nodeInterfaces: [],
 
     vmNics: [],

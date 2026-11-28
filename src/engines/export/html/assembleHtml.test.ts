@@ -68,7 +68,6 @@ const estate = (vmCount: number): Snapshot => ({
   proxmoxHaStatus: [],
   proxmoxBackupJobs: [],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],
