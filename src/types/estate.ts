@@ -344,7 +344,7 @@ export interface TrendHeadline {
 export interface TrendPoint {
   date: Date
   ordinal: number | null
-  metadata: { vCenterLabel: string; rvtoolsVersion: string }[]
+  metadata: { vCenterLabel: string }[]
   headline: TrendHeadline
   byCluster: Map<string, TrendHeadline>
 }

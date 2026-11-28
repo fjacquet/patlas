@@ -21,7 +21,6 @@ import type {
   VmNicRow,
   VPartitionRow,
 } from '@/types'
-import { buildVCenterIndex, type VCenterEntry } from './vCenterIndex'
 
 /**
  * The merged estate: flattened, deduped rows from the selected snapshots
@@ -81,7 +80,6 @@ export interface MergedEstate {
   proxmoxAccessAcls: ProxmoxAccessAclRow[]
   /** Concatenated Proxmox pool member rows (Pack C). `?? []` when absent. */
   proxmoxPoolMembers: ProxmoxPoolMemberRow[]
-  vcenters: VCenterEntry[]
 }
 
 const EMPTY_MERGED: MergedEstate = {
@@ -105,78 +103,25 @@ const EMPTY_MERGED: MergedEstate = {
   proxmoxAccessRoles: [],
   proxmoxAccessAcls: [],
   proxmoxPoolMembers: [],
-  vcenters: [],
 }
 
 /**
- * First-occurrence-wins VM dedupe key (RESEARCH Pitfall 2 / Pattern 2):
- *   - `vmBiosUuid` (= RVTools `VM UUID`, the vCenter-assigned UNIQUE key —
- *     NEVER SMBIOS) when present, so a VM vMotioned across vCenters collapses
- *   - else `(viSdkUuid, vmName, cluster)` so distinct VMs are not merged
- * `vmInstanceUuid` is ABSENT in RVTools 4.7 — deliberately not a key path.
+ * First-occurrence-wins VM dedupe key: the guest `vmBiosUuid` when present, so
+ * a VM that appears in two reports collapses; else `(vmName, cluster)` so
+ * distinct VMs are not merged.
  */
 const vmDedupeKey = (row: GuestRow): string =>
-  row.vmBiosUuid.trim() !== ''
-    ? `uuid:${row.vmBiosUuid}`
-    : `fallback:${row.viSdkUuid} ${row.vmName} ${row.cluster}`
+  row.vmBiosUuid.trim() !== '' ? `uuid:${row.vmBiosUuid}` : `fallback:${row.vmName} ${row.cluster}`
 
 /**
- * Merge N selected snapshots into one logical estate.
- *
- * Ported from vsizer `resolveClusterCollisions.ts:41-74`, with the core
- * Phase-4 generalization: collisions key on ROW `viSdkUuid`, NOT filename —
- * so N separately-dropped files AND one workbook embedding N vCenters take
- * the identical path (RESEARCH Pitfall 1 / Pattern 1).
- *
- * Algorithm:
- *   1. Build `Map<clusterName, Set<viSdkUuid>>` from host rows. `size > 1`
- *      ⇒ the cluster name collides across distinct vCenters.
- *   2. For a colliding cluster, rewrite `cluster` on BOTH vinfo + vhost rows
- *      to `"<cluster> (<vCenterLabel>)"`; non-colliding rows pass through as
- *      the SAME reference (input never mutated — vsizer rule preserved).
- *   3. Dedupe VMs first-occurrence-wins on `vmDedupeKey` (vMotion collapse).
+ * Merge N selected snapshots into one estate: guests are deduped
+ * first-occurrence-wins on `vmDedupeKey`; every other row set is concatenated.
  *
  * Pure: no React/Zustand/Zod (PROJECT.md line 52).
  */
 export const mergeSnapshotsToEstate = (selected: Snapshot[]): MergedEstate => {
   if (selected.length === 0) return EMPTY_MERGED
 
-  const vcenterIndex = buildVCenterIndex(selected)
-  const labelFor = (viSdkUuid: string): string => vcenterIndex.get(viSdkUuid)?.label ?? viSdkUuid
-
-  // NodeRow has no `viSdkUuid` column. A host's vCenter is resolved
-  // SNAPSHOT-SCOPED (never globally — a global cluster→vCenter map collapses
-  // exactly the colliding-name case we must disambiguate):
-  //   1. guest rows in the SAME snapshot whose `host` === h.hostName
-  //   2. guest rows in the SAME snapshot whose `cluster` === h.cluster
-  //   3. the snapshot's own `viSdkUuid`
-  const hostVcenter = (snap: Snapshot, h: NodeRow): string => {
-    const byHost = snap.guests.find((v) => v.host !== '' && v.host === h.hostName)
-    if (byHost) return byHost.viSdkUuid
-    const byCluster = snap.guests.find((v) => v.cluster === h.cluster)
-    if (byCluster) return byCluster.viSdkUuid
-    return snap.viSdkUuid ?? ''
-  }
-
-  // Step 1: collision map keyed on (clusterName → set of viSdkUuid). vinfo
-  // rows carry `viSdkUuid` directly; hosts contribute their snapshot-scoped
-  // vCenter. `size > 1` ⇒ the name spans distinct vCenters ⇒ colliding.
-  const vcByCluster = new Map<string, Set<string>>()
-  for (const snap of selected) {
-    for (const v of snap.guests) {
-      const set = vcByCluster.get(v.cluster) ?? new Set<string>()
-      set.add(v.viSdkUuid)
-      vcByCluster.set(v.cluster, set)
-    }
-    for (const h of snap.nodes) {
-      const set = vcByCluster.get(h.cluster) ?? new Set<string>()
-      set.add(hostVcenter(snap, h))
-      vcByCluster.set(h.cluster, set)
-    }
-  }
-  const isColliding = (cluster: string): boolean => (vcByCluster.get(cluster)?.size ?? 0) > 1
-
-  // Step 2: rewrite-or-passthrough guests (deduped) + nodes.
   const outVinfo: GuestRow[] = []
   const seenVm = new Set<string>()
   for (const snap of selected) {
@@ -184,22 +129,11 @@ export const mergeSnapshotsToEstate = (selected: Snapshot[]): MergedEstate => {
       const key = vmDedupeKey(v)
       if (seenVm.has(key)) continue
       seenVm.add(key)
-      outVinfo.push(
-        isColliding(v.cluster) ? { ...v, cluster: `${v.cluster} (${labelFor(v.viSdkUuid)})` } : v,
-      )
+      outVinfo.push(v)
     }
   }
 
-  const outVhost: NodeRow[] = []
-  for (const snap of selected) {
-    for (const h of snap.nodes) {
-      outVhost.push(
-        isColliding(h.cluster)
-          ? { ...h, cluster: `${h.cluster} (${labelFor(hostVcenter(snap, h))})` }
-          : h,
-      )
-    }
-  }
+  const outVhost: NodeRow[] = selected.flatMap((snap) => snap.nodes)
 
   const outVdatastore: StorageRow[] = []
   const outVpartition: VPartitionRow[] = []
@@ -264,6 +198,5 @@ export const mergeSnapshotsToEstate = (selected: Snapshot[]): MergedEstate => {
     proxmoxAccessRoles: outProxmoxAccessRoles,
     proxmoxAccessAcls: outProxmoxAccessAcls,
     proxmoxPoolMembers: outProxmoxPoolMembers,
-    vcenters: [...vcenterIndex.values()],
   }
 }

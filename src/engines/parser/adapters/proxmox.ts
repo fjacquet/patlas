@@ -279,8 +279,6 @@ const mapGuestRow = (
     osTools: os,
     vmBiosUuid: '',
     vmInstanceUuid: readString(readCol(row, cols.vmId)),
-    viSdkUuid: '',
-    viSdkServer: '',
     provisionedMib: gibToMib(gib(Math.max(0, readNumber(readCol(row, cols.diskSizeGib))))),
     inUseMib: gibToMib(gib(Math.max(0, readNumber(readCol(row, cols.diskUsageGib))))),
     path: '',

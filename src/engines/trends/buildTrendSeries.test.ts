@@ -39,8 +39,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   osTools: '',
   vmBiosUuid: '',
   vmInstanceUuid: '',
-  viSdkUuid: '',
-  viSdkServer: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
   inUseMib: mib(20_480),
@@ -53,11 +51,8 @@ const snap = (over: Partial<Snapshot> & { id: string }): Snapshot => ({
   fileSize: bytes(1024),
   capturedAt: new Date('2026-01-01T00:00:00Z'),
   vCenterLabel: 'vc-a',
-  rvtoolsVersion: '4.4',
   parsedAt: new Date('2026-01-02T00:00:00Z'),
   source: 'proxmox',
-  viSdkUuid: null,
-  vMetaData: [],
   nodes: [host({})],
   vmUsage: [],
   proxmoxSnapshots: [],
@@ -148,20 +143,18 @@ describe('buildTrendSeries', () => {
       id: 'a',
       capturedAt: new Date('2026-02-15T09:00:00Z'),
       vCenterLabel: 'vc-a',
-      rvtoolsVersion: '4.4',
     })
     const b = snap({
       id: 'b',
       capturedAt: new Date('2026-02-15T18:00:00Z'),
       vCenterLabel: 'vc-b',
-      rvtoolsVersion: '4.7',
     })
     const c = snap({ id: 'c', capturedAt: new Date('2026-03-20') })
     const out = buildTrendSeries([a, b, c], 'active', {})
     expect(out?.points[0]?.metadata).toEqual(
       expect.arrayContaining([
-        { vCenterLabel: 'vc-a', rvtoolsVersion: '4.4' },
-        { vCenterLabel: 'vc-b', rvtoolsVersion: '4.7' },
+        { vCenterLabel: 'vc-a' },
+        { vCenterLabel: 'vc-b' },
       ]),
     )
     expect(out?.points[0]?.metadata).toHaveLength(2)

@@ -32,11 +32,8 @@ const snap = (): Snapshot =>
     fileSize: bytes(1),
     capturedAt: new Date('2026-06-01T00:00:00Z'),
     vCenterLabel: 'pve',
-    rvtoolsVersion: '',
     parsedAt: new Date('2026-06-01T00:00:00Z'),
     source: 'proxmox',
-    viSdkUuid: null,
-    vMetaData: [],
     guests: [
       {
         vmName: 'debian-01',
@@ -52,8 +49,6 @@ const snap = (): Snapshot =>
         osTools: 'Debian 12',
         vmBiosUuid: '',
         vmInstanceUuid: 'vm-101',
-        viSdkUuid: '',
-        viSdkServer: '',
         provisionedMib: mib(20480),
         inUseMib: mib(5120),
         path: '',

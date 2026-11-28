@@ -14,11 +14,8 @@ const snapshot = (): Snapshot =>
     fileSize: bytes(0),
     capturedAt: new Date('2026-01-01'),
     vCenterLabel: 'vc-a',
-    rvtoolsVersion: '4.4.0',
     parsedAt: new Date('2026-01-02'),
     source: 'proxmox',
-    viSdkUuid: null,
-    vMetaData: [],
     guests: [
       {
         vmName: 'vm-1',
@@ -34,8 +31,6 @@ const snapshot = (): Snapshot =>
         osTools: '',
         vmBiosUuid: 'b1',
         vmInstanceUuid: '',
-        viSdkUuid: '',
-        viSdkServer: '',
         provisionedMib: mib(1000),
         inUseMib: mib(600),
         path: '[DS_A] vm-1/vm-1.vmx',

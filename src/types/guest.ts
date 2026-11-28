@@ -42,10 +42,6 @@ export interface GuestRow {
   vmBiosUuid: string
   /** Guest instance UUID. */
   vmInstanceUuid: string
-  /** Proxmox cluster instance UUID (Phase 4 merge key). */
-  viSdkUuid: string
-  /** Proxmox cluster FQDN/IP. */
-  viSdkServer: string
   /** Provisioned storage. Report "Provisioned MB" reinterpreted as MiB. */
   provisionedMib: MiB
   /** In-use storage. Report "In Use MB" reinterpreted as MiB. */

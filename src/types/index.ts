@@ -47,8 +47,6 @@ export type {
   Snapshot,
   StorageRole,
   StorageRow,
-  VMetaDataEntry,
-  VMetaDataRow,
   VmNicRow,
   VPartitionRow,
 } from './snapshot'

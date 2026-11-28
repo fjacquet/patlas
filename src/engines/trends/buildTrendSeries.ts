@@ -144,10 +144,7 @@ export const buildTrendSeries = (
     return {
       date,
       ordinal,
-      metadata: group.map((s) => ({
-        vCenterLabel: s.vCenterLabel,
-        rvtoolsVersion: s.rvtoolsVersion,
-      })),
+      metadata: group.map((s) => ({ vCenterLabel: s.vCenterLabel })),
       headline: agg.headline,
       byCluster: agg.byCluster,
     }
