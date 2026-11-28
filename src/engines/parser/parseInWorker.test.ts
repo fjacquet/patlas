@@ -7,23 +7,35 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  */
 
 type Listener = (e: MessageEvent) => void
+type ErrListener = (e: ErrorEvent) => void
 
 class FakeWorker {
   static instances = 0
   static lastResponse: unknown = { kind: 'ok', snapshot: { guests: [] }, warnings: [] }
   listeners = new Set<Listener>()
+  errListeners = new Set<ErrListener>()
   posted: unknown[] = []
   constructor(_url: URL, _opts: unknown) {
     FakeWorker.instances += 1
   }
-  addEventListener(_type: 'message', cb: Listener) {
-    this.listeners.add(cb)
+  addEventListener(type: 'message' | 'error', cb: Listener | ErrListener) {
+    if (type === 'error') this.errListeners.add(cb as ErrListener)
+    else this.listeners.add(cb as Listener)
   }
-  removeEventListener(_type: 'message', cb: Listener) {
-    this.listeners.delete(cb)
+  removeEventListener(type: 'message' | 'error', cb: Listener | ErrListener) {
+    if (type === 'error') this.errListeners.delete(cb as ErrListener)
+    else this.listeners.delete(cb as Listener)
   }
+  static failNext = false
   postMessage(msg: unknown, _transfer?: unknown[]) {
     this.posted.push(msg)
+    if (FakeWorker.failNext) {
+      FakeWorker.failNext = false
+      queueMicrotask(() => {
+        for (const cb of [...this.errListeners]) cb({ message: 'boom' } as ErrorEvent)
+      })
+      return
+    }
     queueMicrotask(() => {
       for (const cb of [...this.listeners]) {
         cb({ data: FakeWorker.lastResponse } as MessageEvent)
@@ -84,5 +96,26 @@ describe('parseInWorker', () => {
       sheet: 'vInfo',
       kind: 'missing-sheet',
     })
+  })
+
+  it('rejects instead of hanging when the worker errors, then recovers', async () => {
+    FakeWorker.lastResponse = { kind: 'ok', snapshot: {}, warnings: [] }
+    const { parseInWorker } = await import('./parseInWorker')
+    FakeWorker.failNext = true
+    await expect(parseInWorker(file('a.xlsx'))).rejects.toThrow('boom')
+    await expect(parseInWorker(file('b.xlsx'))).resolves.toBeDefined()
+    expect(FakeWorker.instances).toBe(2)
+  })
+
+  it('serialises overlapping calls so each gets its own reply', async () => {
+    const { parseInWorker } = await import('./parseInWorker')
+    const order: string[] = []
+    FakeWorker.lastResponse = { kind: 'ok', snapshot: { id: 'one' }, warnings: [] }
+    const p1 = parseInWorker(file('a.xlsx')).then((r) =>
+      order.push(`a:${(r.snapshot as { id?: string }).id}`),
+    )
+    const p2 = parseInWorker(file('b.xlsx')).then(() => order.push('b'))
+    await Promise.all([p1, p2])
+    expect(order).toEqual(['a:one', 'b'])
   })
 })
