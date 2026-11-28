@@ -9,6 +9,15 @@ import type { buildEstateView } from '@/engines/aggregation'
 import type { AccountingMode } from '@/types/estate'
 import type { Snapshot } from '@/types/snapshot'
 
+/** Locales an export can be rendered in — the four UI languages. */
+export type ExportLocale = 'en' | 'fr' | 'de' | 'it'
+export const BCP47: Record<ExportLocale, string> = {
+  en: 'en-US',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  it: 'it-IT',
+}
+
 export type ExportKind = 'html' | 'pptx'
 
 /** The opts slices threaded into `buildEstateView` — reuse the engine's own
@@ -31,7 +40,7 @@ export interface ExportRequest {
   today: number
   opts?: ExportOpts
   strings: ExportStrings
-  locale: 'en' | 'fr'
+  locale: ExportLocale
   /** D-05: vatlas_{vCenter}_{captureDate}.{ext} — composed on the main thread. */
   filename: string
 }

@@ -9,6 +9,7 @@ import type { EChartsOption } from 'echarts/types/dist/shared'
 import { osDonutOption, utilizationGaugeOption } from '@/components/dashboard/chartOptions'
 import { trendLineOption } from '@/components/trends/trendsChartOptions'
 import type { EstateView, OperationalInsights, TrendSeries } from '@/types/estate'
+import { BCP47, type ExportLocale } from './types'
 
 const pct = (v: number): string => `${Number.isFinite(v) ? Math.round(v) : 0} %`
 
@@ -28,24 +29,50 @@ interface ChartLabels {
   trend: { vmCount: string; poweredOnVms: string }
 }
 
-const LABELS = (l: 'en' | 'fr'): ChartLabels =>
-  l === 'fr'
-    ? {
-        os: { windows: 'Windows', linux: 'Linux', other: 'Autre', title: "Familles d'OS" },
-        cpuTitle: 'Utilisation CPU moyenne',
-        ramTitle: 'Utilisation mémoire moyenne',
-        clusterCpu: (n) => `Utilisation CPU — ${n}`,
-        eosCats: ['En retard', '≤3 m', '3–6 m', '6–9 m', '9–12 m', '>12 m', 'Inconnu'],
-        trend: { vmCount: 'VM', poweredOnVms: 'Allumées' },
-      }
-    : {
-        os: { windows: 'Windows', linux: 'Linux', other: 'Other', title: 'OS family' },
-        cpuTitle: 'Mean CPU utilization',
-        ramTitle: 'Mean memory utilization',
-        clusterCpu: (n) => `${n} CPU utilization`,
-        eosCats: ['Overdue', '≤3m', '3–6m', '6–9m', '9–12m', '>12m', 'Unknown'],
-        trend: { vmCount: 'VMs', poweredOnVms: 'Powered-on' },
-      }
+// DE/IT terminology is pending native review (same as the UI locales).
+const LABELS_BY_LOCALE: Record<ExportLocale, ChartLabels> = {
+  de: {
+    os: { windows: 'Windows', linux: 'Linux', other: 'Andere', title: 'OS-Familie' },
+    cpuTitle: 'Mittlere CPU-Auslastung',
+    ramTitle: 'Mittlere Speicherauslastung',
+    clusterCpu: (n) => `CPU-Auslastung — ${n}`,
+    eosCats: [
+      'Überfällig',
+      '≤3 Mon.',
+      '3–6 Mon.',
+      '6–9 Mon.',
+      '9–12 Mon.',
+      '>12 Mon.',
+      'Unbekannt',
+    ],
+    trend: { vmCount: 'VMs', poweredOnVms: 'Eingeschaltet' },
+  },
+  it: {
+    os: { windows: 'Windows', linux: 'Linux', other: 'Altro', title: 'Famiglie di OS' },
+    cpuTitle: 'Utilizzo medio CPU',
+    ramTitle: 'Utilizzo medio memoria',
+    clusterCpu: (n) => `Utilizzo CPU — ${n}`,
+    eosCats: ['Scaduto', '≤3 m', '3–6 m', '6–9 m', '9–12 m', '>12 m', 'Sconosciuto'],
+    trend: { vmCount: 'VM', poweredOnVms: 'Accese' },
+  },
+  fr: {
+    os: { windows: 'Windows', linux: 'Linux', other: 'Autre', title: "Familles d'OS" },
+    cpuTitle: 'Utilisation CPU moyenne',
+    ramTitle: 'Utilisation mémoire moyenne',
+    clusterCpu: (n) => `Utilisation CPU — ${n}`,
+    eosCats: ['En retard', '≤3 m', '3–6 m', '6–9 m', '9–12 m', '>12 m', 'Inconnu'],
+    trend: { vmCount: 'VM', poweredOnVms: 'Allumées' },
+  },
+  en: {
+    os: { windows: 'Windows', linux: 'Linux', other: 'Other', title: 'OS family' },
+    cpuTitle: 'Mean CPU utilization',
+    ramTitle: 'Mean memory utilization',
+    clusterCpu: (n) => `${n} CPU utilization`,
+    eosCats: ['Overdue', '≤3m', '3–6m', '6–9m', '9–12m', '>12m', 'Unknown'],
+    trend: { vmCount: 'VMs', poweredOnVms: 'Powered-on' },
+  },
+}
+const LABELS = (l: ExportLocale): ChartLabels => LABELS_BY_LOCALE[l]
 
 /** Estate-wide CPU/RAM utilization gauges + the OS-family donut — the
  *  literal dashboard charts. */
@@ -144,7 +171,7 @@ export interface PngBundle {
 export function buildChartBundle(
   view: EstateView,
   trends: TrendSeries | null,
-  locale: 'en' | 'fr',
+  locale: ExportLocale,
 ): ChartOptionBundle {
   const L = LABELS(locale)
   const shared: Record<string, EChartsOption> = {
@@ -161,7 +188,7 @@ export function buildChartBundle(
         tooltipDate: '{{date}}',
         tooltipMeta: '{{cluster}} · {{version}}',
       },
-      locale === 'fr' ? 'fr-FR' : 'en-US',
+      BCP47[locale],
     )
   }
   return { shared, perCluster: perClusterCharts(view, L) }

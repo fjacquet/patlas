@@ -25,7 +25,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { svgToDataUri } from '@/engines/export/svgDataUri'
 import type { EstateView, TrendSeries } from '@/types/estate'
 import { fmtInt, fmtMemMb, fmtPercentWhole } from '@/utils/format'
-import type { ExportStrings } from '../types'
+import { BCP47, type ExportLocale, type ExportStrings } from '../types'
 
 /** Per-cluster inline depth (RESEARCH Open Q3 / Pitfall 5 size lever):
  *  the top N clusters by VM count render inline WITH a chart; the rest
@@ -33,8 +33,8 @@ import type { ExportStrings } from '../types'
  *  under the 5 MB budget while covering the meaningful clusters. */
 export const TOP_N_CLUSTERS = 16
 
-type Locale = 'en' | 'fr'
-const bcp47 = (l: Locale): string => (l === 'fr' ? 'fr-FR' : 'en-US')
+type Locale = ExportLocale
+const bcp47 = (l: Locale): string => BCP47[l]
 
 const NA = '—'
 

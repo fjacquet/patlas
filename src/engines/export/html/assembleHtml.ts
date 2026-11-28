@@ -14,11 +14,11 @@
  * network reference of any kind — opens with JS disabled.
  */
 import type { EstateView, TrendSeries } from '@/types/estate'
-import type { ExportStrings } from '../types'
+import type { ExportLocale, ExportStrings } from '../types'
 import { inlineAssets } from './inlineAssets'
 import { renderReport } from './renderReport'
 
-type Locale = 'en' | 'fr'
+type Locale = ExportLocale
 
 /** slotId → trusted ECharts-SSR SVG string (from `chartToSvg`). */
 export type ChartMap = ReadonlyMap<string, string>
