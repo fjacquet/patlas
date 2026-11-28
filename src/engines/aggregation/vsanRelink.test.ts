@@ -16,7 +16,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: '',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -30,7 +29,6 @@ const ds = (over: Partial<StorageRow>): StorageRow => ({
   capacityMib: mib(1000),
   freeMib: mib(400),
   provisionedMib: mib(600),
-  naa: null,
   type: 'vSAN',
   role: 'other',
   hosts: '3',
@@ -90,12 +88,12 @@ describe('relinkBlankClusterDatastores — vInfo.Path attribution (D-09)', () =>
     expect(res.unrelinkable.has('DS_E')).toBe(true)
   })
 
-  it('uses the naa ?? name dedupe key (NAA present)', () => {
+  it('keys the attribution on the datastore name', () => {
     const res = relinkBlankClusterDatastores(
       [vm({ path: '[DS_F] vm-1/vm-1.vmx', cluster: 'CL_1' })],
-      [ds({ name: 'DS_F', naa: 'naa.6000', clusterName: '' })],
+      [ds({ name: 'DS_F', clusterName: '' })],
     )
-    expect(res.attributed.get('naa.6000')).toBe('CL_1')
+    expect(res.attributed.get('DS_F')).toBe('CL_1')
   })
 
   it('exposes datastoreVms (sorted unique VM names per datastore name) — single source', () => {

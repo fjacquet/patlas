@@ -46,7 +46,6 @@ const vmRow = (c: number): GuestRow => ({
   template: false,
   osConfig: 'Ubuntu Linux (64-bit)',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -250,7 +249,6 @@ describe('buildPptx — golden structural snapshot', () => {
         {
           vmName: 'vm-c0',
           cluster: 'C0',
-          vmBiosUuid: '',
           vmInstanceUuid: '',
           activeMib: mib(1024),
           consumedMib: mib(2048),

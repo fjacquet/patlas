@@ -19,7 +19,6 @@ const vm = (name: string, vcpu: number, vramMib: number) => ({
   poweredOn: true,
   osConfig: '',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: name,
   guestType: 'qemu',
   provisionedMib: mib(0),

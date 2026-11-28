@@ -25,7 +25,6 @@ const dsRow = (over: Partial<StorageRow>): StorageRow => ({
   capacityMib: mib(1000),
   freeMib: mib(100),
   provisionedMib: mib(800),
-  naa: null,
   type: 'vSAN',
   role: 'other',
   hosts: '3',
@@ -52,7 +51,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: 'RHEL 8',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -82,7 +80,7 @@ describe('buildDatastoreDetail (LC-4)', () => {
     }
     const out = buildDatastoreDetail(
       [dsAgg({ key: 'DS_A', name: 'DS_A', usedRatio: 0.9 })],
-      [dsRow({ name: 'DS_A', naa: null, hosts: '3' })],
+      [dsRow({ name: 'DS_A', hosts: '3' })],
       vsan,
       { dsUsedPct: 85, luUsedPct: 85 },
     )
@@ -96,7 +94,7 @@ describe('buildDatastoreDetail (LC-4)', () => {
   it('hostCount is null (em-dash) when the Hosts column is non-numeric/absent', () => {
     const out = buildDatastoreDetail(
       [dsAgg({ key: 'DS_A', name: 'DS_A' })],
-      [dsRow({ naa: null, name: 'DS_A', hosts: '' })],
+      [dsRow({ name: 'DS_A', hosts: '' })],
       NO_VSAN,
       { dsUsedPct: 85, luUsedPct: 85 },
     )

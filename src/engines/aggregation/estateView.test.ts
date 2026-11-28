@@ -46,7 +46,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: 'Ubuntu Linux (64-bit)',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -84,18 +83,16 @@ const snapshot = (): Snapshot => ({
       capacityMib: mib(1000),
       freeMib: mib(400),
       provisionedMib: mib(800),
-      naa: 'naa.s',
       type: 'VMFS',
       hosts: '',
       clusterName: 'C1',
     },
     {
-      name: 'ds-A-clusterview',
+      name: 'ds-A',
       role: 'other',
       capacityMib: mib(1000),
       freeMib: mib(400),
       provisionedMib: mib(800),
-      naa: 'naa.s',
       type: 'VMFS',
       hosts: '',
       clusterName: 'C1',
@@ -106,7 +103,6 @@ const snapshot = (): Snapshot => ({
       capacityMib: mib(500),
       freeMib: mib(100),
       provisionedMib: mib(450),
-      naa: 'naa.t',
       type: 'NFS',
       hosts: '',
       clusterName: '',
@@ -133,7 +129,7 @@ describe('buildEstateView', () => {
 
   it('NAA-dedupes datastores (no shared-LUN double-count, Moderate-11)', () => {
     const view = buildEstateView(snapshot(), 'active')
-    expect(view.datastores).toHaveLength(2) // naa.s + naa.t
+    expect(view.datastores).toHaveLength(2) // ds-A + ds-B
     expect(view.globals.datastoreCount).toBe(2)
     // Shared LUN counted once: 1000 + 500, NOT 1000 + 1000 + 500.
     expect(view.globals.totalStorageMib as number).toBe(1500)
@@ -142,10 +138,10 @@ describe('buildEstateView', () => {
   it('attributes datastores per cluster (NAA-deduped within cluster); empty clusterName not mis-attributed', () => {
     const view = buildEstateView(snapshot(), 'active')
     const c1 = view.clusters.find((c) => c.cluster === 'C1')
-    // naa.s appears twice in C1 → deduped to 1; naa.t has empty
+    // ds-A appears twice in C1 → deduped to 1; ds-B has empty
     // clusterName → NOT attributed to C1.
     expect(c1?.datastoreCount).toBe(1)
-    // Global count unchanged: still NAA-deduped estate-wide (naa.s + naa.t).
+    // Global count unchanged: still NAA-deduped estate-wide (ds-A + ds-B).
     expect(view.globals.datastoreCount).toBe(2)
   })
 

@@ -33,7 +33,7 @@ const BRACKET = /^\[([^\]]+)\]/
 /** The shipped Moderate-11 dedupe key (`perDatastore.ts` line 21, verbatim).
  *  One blank datastore has an empty NAA so the `name` fallback is
  *  load-bearing — keep this identical to perDatastore. */
-const dedupeKey = (row: StorageRow): string => row.naa ?? row.name
+const dedupeKey = (row: StorageRow): string => row.name
 
 export interface VsanRelinkResult {
   /** dedupeKey → the single resolved cluster for a blank-cluster datastore. */

@@ -32,7 +32,6 @@ const snap = (): Snapshot =>
         poweredOn: true,
         osConfig: '',
         osTools: '',
-        vmBiosUuid: '',
         vmInstanceUuid: 'i1',
         guestType: 'qemu',
         provisionedMib: mib(0),
@@ -61,7 +60,6 @@ const snap = (): Snapshot =>
       {
         vmName: 'web01',
         cluster: 'C1',
-        vmBiosUuid: '',
         vmInstanceUuid: 'i1',
         activeMib: mib(1024),
         consumedMib: mib(2048),

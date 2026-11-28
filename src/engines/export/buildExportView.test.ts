@@ -42,7 +42,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: 'Ubuntu Linux (64-bit)',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -107,7 +106,6 @@ describe('buildExportView — D-08 active-snapshot body', () => {
     const usage = (over: Partial<Snapshot['vmUsage'][number]> = {}) => ({
       vmName: 'vm-1',
       cluster: 'C1',
-      vmBiosUuid: '',
       vmInstanceUuid: 'i1',
       activeMib: mib(1024),
       consumedMib: mib(2048),

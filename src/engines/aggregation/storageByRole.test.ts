@@ -9,7 +9,6 @@ const ds = (over: Partial<StorageRow>): StorageRow => ({
   capacityMib: mib(0),
   freeMib: mib(0),
   provisionedMib: mib(0),
-  naa: null,
   type: 'dir',
   role: 'other',
   hosts: '',
