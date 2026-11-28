@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "prebuild": "node scripts/check-supply-chain.mjs",
+    "postbuild": "node scripts/check-bundle-size.mjs",
     "check:supply-chain": "node scripts/check-supply-chain.mjs",
     "check:bundle-size": "node scripts/check-bundle-size.mjs",
     "generate-mib-canary": "node scripts/generate-mib-canary.mjs",
