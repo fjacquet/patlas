@@ -34,10 +34,7 @@ const host = (): NodeRow => ({
   memoryMib: mib(262144),
   cpuRatio: 0.1,
   ramRatio: 0.1,
-  faultDomain: '',
   model: '',
-  vendor: '',
-  serialNumber: '',
   esxVersion: '',
 })
 

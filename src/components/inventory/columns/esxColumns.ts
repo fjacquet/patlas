@@ -117,23 +117,9 @@ export const esxColumns: ColumnDef<EsxAggregate>[] = [
     cell: (ctx) => (ctx.row.original.readinessAvailable ? fmtInt(ctx.getValue<number>()) : '—'),
   },
   {
-    accessorKey: 'serialNumber',
-    id: 'serialNumber',
-    header: 'inventory.col.serialNumber',
-    // Display path shows the em-dash sentinel for an unreported serial; the
-    // CSV export reads the RAW accessor ('') — two-path discipline.
-    cell: (ctx) => ctx.getValue<string>() || '—',
-  },
-  {
     accessorKey: 'model',
     id: 'model',
     header: 'inventory.col.model',
-    cell: (ctx) => ctx.getValue<string>() || '—',
-  },
-  {
-    accessorKey: 'vendor',
-    id: 'vendor',
-    header: 'inventory.col.vendor',
     cell: (ctx) => ctx.getValue<string>() || '—',
   },
 ]
@@ -154,7 +140,5 @@ export const esxDefaultVisible = [
   'memoryMib',
   'vmCount',
   'vcpuAllocated',
-  'serialNumber',
   'model',
-  'vendor',
 ] as const

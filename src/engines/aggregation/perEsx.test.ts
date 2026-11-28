@@ -14,10 +14,7 @@ const host = (over: Partial<NodeRow>): NodeRow => ({
   memoryMib: mib(262_144),
   cpuRatio: 0.3,
   ramRatio: 0.5,
-  faultDomain: '',
   model: '',
-  vendor: '',
-  serialNumber: '',
   esxVersion: '',
   ...over,
 })
@@ -84,16 +81,8 @@ describe('perEsx', () => {
     expect(d.readinessAvailable).toBe(true)
   })
 
-  it('carries serialNumber / model / vendor through verbatim', () => {
-    const d = first(
-      perEsx(
-        [host({ serialNumber: 'SN-123', model: 'PowerEdge R640', vendor: 'Dell Inc.' })],
-        [],
-        'configured',
-      ),
-    )
-    expect(d.serialNumber).toBe('SN-123')
+  it('carries model through verbatim', () => {
+    const d = first(perEsx([host({ model: 'PowerEdge R640' })], [], 'configured'))
     expect(d.model).toBe('PowerEdge R640')
-    expect(d.vendor).toBe('Dell Inc.')
   })
 })

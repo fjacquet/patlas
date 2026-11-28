@@ -27,8 +27,12 @@
     "avgDisk": "Ø Speicherplatz (Mittelwert / Median)"
   },
   "protection": {
-    "fsFill": { "more": "+ {{count}} weitere Mounts über dem Schwellenwert" },
-    "backupCoverage": { "more": "+ {{count}} weitere Gäste ohne Sicherung" }
+    "fsFill": {
+      "more": "+ {{count}} weitere Mounts über dem Schwellenwert"
+    },
+    "backupCoverage": {
+      "more": "+ {{count}} weitere Gäste ohne Sicherung"
+    }
   },
   "cluster": {
     "stretched": "Stretched",
@@ -94,17 +98,6 @@
     "clusters": "Cluster",
     "datastores": "Speicher",
     "os": "OS-Familie"
-  },
-  "physical": {
-    "title": "Physisches Inventar — Seriennummer / Service-Tag",
-    "hosts": "Knoten",
-    "withSerial": "Knoten mit Seriennummer",
-    "colHost": "Knoten",
-    "colCluster": "Cluster",
-    "colSerial": "Seriennummer / Service-Tag",
-    "colModel": "Modell",
-    "colVendor": "Hersteller",
-    "footer": "Quelle: Proxmox — Knoten (Serial number / Service tag, Model, Vendor)"
   },
   "contention": {
     "title": "CPU Ready (Anhang)"

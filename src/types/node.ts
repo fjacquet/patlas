@@ -25,20 +25,9 @@ export interface NodeRow {
   cpuRatio: number
   /** Mean RAM utilization in [0, 1]. */
   ramRatio: number
-  /**
-   * Proxmox Fault Domain Name — the stretched-cluster site key.
-   * Empty string when the column is absent or the node is untagged
-   * (Phase 4 STR-02/03; consumed by Plan 04-02). Never `undefined`.
-   */
-  faultDomain: string
   /** Factual node hardware model from the Proxmox report. '' when absent.
    *  Plain text only — NO lifecycle verdict. */
   model: string
-  /** Node hardware vendor from the Proxmox report. '' when absent. */
-  vendor: string
-  /** Node chassis serial number — the identifier a technician reads to
-   *  physically locate the box. '' when absent. Plain text, no verdict. */
-  serialNumber: string
   /** Proxmox node version string (PVE version or kernel). '' when absent.
    *  Support-state classification is Phase 7 (EOS), NOT here. */
   esxVersion: string

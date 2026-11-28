@@ -20,7 +20,7 @@ const byCluster = (hosts: EsxAggregate[]): Map<string, EsxAggregate[]> => {
  * RCI / RVTools-Analyser #7 — "all ESX in one window". Estate host-rollup
  * on top, expandable per-cluster host lists below (globally AND
  * per-cluster). Thin `useEstateView` consumer (the project's single memo);
- * all values calculated upstream — model/vendor/ESXi are plain factual
+ * all values calculated upstream — model/PVE version are plain factual
  * text (em-dash when absent), NEVER a lifecycle verdict (Phase 7 owns
  * ESXi support-state). Every color utility carries its `dark:` twin.
  */
@@ -82,9 +82,7 @@ export function HostsView() {
                     <th className="py-1 pr-4">{t('hosts.col.ramPct')}</th>
                     <th className="py-1 pr-4">{t('hosts.col.poweredOnVms')}</th>
                     <th className="py-1 pr-4">{t('hosts.col.esxVersion')}</th>
-                    <th className="py-1 pr-4">{t('hosts.col.faultDomain')}</th>
-                    <th className="py-1 pr-4">{t('hosts.col.model')}</th>
-                    <th className="py-1">{t('hosts.col.vendor')}</th>
+                    <th className="py-1">{t('hosts.col.model')}</th>
                   </tr>
                 </thead>
                 <tbody className="font-mono tabular-nums text-slate-900 dark:text-slate-100">
@@ -108,9 +106,7 @@ export function HostsView() {
                       <td className="py-1 pr-4">{fmtPercentValue(h.ramRatio * 100, loc)}</td>
                       <td className="py-1 pr-4">{fmtInt(h.poweredOnVms, loc)}</td>
                       <td className="py-1 pr-4 font-sans">{txt(h.esxVersion)}</td>
-                      <td className="py-1 pr-4 font-sans">{txt(h.faultDomain)}</td>
-                      <td className="py-1 pr-4 font-sans">{txt(h.model)}</td>
-                      <td className="py-1 font-sans">{txt(h.vendor)}</td>
+                      <td className="py-1 font-sans">{txt(h.model)}</td>
                     </tr>
                   ))}
                 </tbody>

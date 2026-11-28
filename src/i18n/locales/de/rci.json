@@ -19,9 +19,7 @@
       "ramPct": "RAM %",
       "poweredOnVms": "Eingeschaltete Gäste",
       "esxVersion": "PVE-Version",
-      "faultDomain": "Fehlerdomäne",
-      "model": "Modell",
-      "vendor": "Hersteller"
+      "model": "Modell"
     }
   },
   "insights": {

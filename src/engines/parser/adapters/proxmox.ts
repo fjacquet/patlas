@@ -241,10 +241,7 @@ export const adaptProxmoxNodes = (
         // falls back to 0 when the sheet is absent (factual-degrade).
         cpuRatio: rrdCpuByNode.get(hostName) ?? 0,
         ramRatio: Math.max(0, readNumber(readCol(row, cols.memUsagePct))) / 100,
-        faultDomain: '',
         model: readString(readCol(row, cols.model)),
-        vendor: '',
-        serialNumber: '',
         esxVersion: readString(readCol(row, cols.pveVersion)),
       }
     })
