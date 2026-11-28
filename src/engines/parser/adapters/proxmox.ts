@@ -268,7 +268,6 @@ const mapGuestRow = (
     host: readString(readCol(row, cols.node)),
     vcpu: cores(core * sock),
     vramMib: gibToMib(gib(Math.max(0, readNumber(readCol(row, cols.vramGib))))),
-    cpuReadinessPercent: null,
     powerState,
     template: readString(readCol(row, cols.template)).toLowerCase() === 'true',
     poweredOn: powerState === 'poweredOn',

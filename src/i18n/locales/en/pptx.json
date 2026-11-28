@@ -41,8 +41,6 @@
     "vmsWord": "Guests",
     "coresWord": "cores",
     "ramWord": "RAM",
-    "readyLine": "CPU Ready: {{mean}} % mean · {{max}} % max · {{count}} Guest(s) > {{thr}} %",
-    "readyUnavailable": "CPU Ready: unavailable (source: Proxmox)",
     "cpuMean": "CPU mean",
     "ramMean": "RAM mean",
     "ghzUsedPhys": "GHz used / phys.",
@@ -98,9 +96,6 @@
     "clusters": "Clusters",
     "datastores": "Storages",
     "os": "OS family"
-  },
-  "contention": {
-    "title": "CPU Ready (annex)"
   },
   "storage": {
     "title": "Storage",

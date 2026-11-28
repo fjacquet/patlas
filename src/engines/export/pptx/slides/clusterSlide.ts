@@ -9,7 +9,6 @@
  * verbs.
  */
 import type PptxGenJS from 'pptxgenjs'
-import { CONTENTION_THRESHOLDS } from '@/engines/aggregation/contention'
 import type { ClusterAggregate } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'
@@ -51,31 +50,6 @@ export function addClusterSlide(
     `${n(cores)} ${t('coresWord', 'cores')} (${n1(ghzPerCore)} GHz/core) · ${gib(c.physicalRamMib)} ${t('ramWord', 'RAM')}`
 
   const y = addHeader(s, c.cluster, subtitle)
-
-  // ── CPU-Ready contention line (factual, NO verdict color) ──────────────
-  const ready =
-    c.readinessAvailable && c.meanCpuReadinessPercent !== null
-      ? t('readyLine', 'CPU Ready: {{mean}} % mean · {{max}} % max · {{count}} VM(s) > {{thr}} %')
-          .replace('{{mean}}', pptxNumber(c.meanCpuReadinessPercent, locale, 1))
-          .replace(
-            '{{max}}',
-            pptxNumber(c.maxCpuReadinessPercent ?? c.meanCpuReadinessPercent, locale, 1),
-          )
-          .replace('{{count}}', n(c.vmsAboveReadinessWarning))
-          .replace('{{thr}}', String(CONTENTION_THRESHOLDS.warning))
-      : t('readyUnavailable', 'CPU Ready: unavailable (source: RVTools)')
-  s.addText(pptxSafeFormat(ready), {
-    x: M,
-    y,
-    w: CONTENT_W,
-    h: 0.3,
-    fontFace: 'Arial',
-    fontSize: 11,
-    bold: true,
-    color: PPTX_COLORS.inkMuted,
-    valign: 'middle',
-    margin: 0,
-  })
 
   // ── Row 1: 5 KPI cards ─────────────────────────────────────────────────
   const cardY = y + 0.42

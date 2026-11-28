@@ -41,8 +41,6 @@
     "vmsWord": "Gäste",
     "coresWord": "Kerne",
     "ramWord": "RAM",
-    "readyLine": "CPU Ready: {{mean}} % Mittel · {{max}} % max · {{count}} Gast/Gäste > {{thr}} %",
-    "readyUnavailable": "CPU Ready: nicht verfügbar (Quelle: Proxmox)",
     "cpuMean": "CPU Mittel",
     "ramMean": "RAM Mittel",
     "ghzUsedPhys": "GHz genutzt / phys.",
@@ -98,9 +96,6 @@
     "clusters": "Cluster",
     "datastores": "Speicher",
     "os": "OS-Familie"
-  },
-  "contention": {
-    "title": "CPU Ready (Anhang)"
   },
   "storage": {
     "title": "Speicher",

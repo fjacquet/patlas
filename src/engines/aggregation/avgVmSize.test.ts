@@ -9,7 +9,6 @@ const vm = (over: Partial<GuestRow> = {}): GuestRow => ({
   host: 'h1',
   vcpu: cores(4),
   vramMib: mib(8192),
-  cpuReadinessPercent: null,
   powerState: 'poweredOn',
   template: false,
   poweredOn: true,

@@ -4,8 +4,7 @@
  * Zod). Emits slides in the FIXED PPT-03 order:
  *
  *   title → overview → one clusterSlide PER cluster (D-01, ALWAYS, no cap)
- *   → contention annex (only if readiness rows present, conditional)
- *   → eos → trends (only if trends non-null — D-09) → inventory
+ * *   → eos → trends (only if trends non-null — D-09) → inventory
  *
  * Returns a valid OOXML `ArrayBuffer`. Pure: the worker pre-rasterizes the
  * app's real charts into `opts.charts` (a `PngBundle`) and injects them;
@@ -21,7 +20,6 @@ import { addAccessPostureSlide } from './slides/accessPostureSlide'
 import { addBackupCoverageSlide } from './slides/backupCoverageSlide'
 import { addClusterHealthSlide } from './slides/clusterHealthSlide'
 import { addClusterSlide } from './slides/clusterSlide'
-import { addContentionAnnex, type ContentionRow } from './slides/contentionAnnex'
 import { addDiskHygieneSlide } from './slides/diskHygieneSlide'
 import { addEosSlide } from './slides/eosSlide'
 import { addFsFillSlide } from './slides/fsFillSlide'
@@ -45,8 +43,6 @@ export interface BuildPptxOpts {
   /** Worker-rasterized real app charts (osDonut/cpuGauge/ramGauge/eosBar/
    *  drBar/trendLine + per-cluster). Omitted ⇒ "—" chart panels. */
   charts?: PngBundle
-  /** CPU-Ready rows; when present & non-empty the conditional annex emits. */
-  contentionRows?: ReadonlyArray<ContentionRow>
   /** The active snapshot's capture date (ISO `YYYY-MM-DD`), used verbatim
    *  on the D-03 title slide — NOT the vCenter label. */
   capturedAt?: string
@@ -116,11 +112,6 @@ export async function buildPptx(
   // before the conditional annex. Network has no chart (D-08).
   addStorageSlide(pptx, view, strings, locale)
   addNetworkSlide(pptx, opts.topologyPng ?? null, strings, locale, view.network)
-
-  // Conditional CPU-Ready annex.
-  if (opts.contentionRows && opts.contentionRows.length > 0) {
-    addContentionAnnex(pptx, opts.contentionRows, strings, locale)
-  }
 
   // P-RS right-sizing/stress — conditional: only when usage data (vMemory/
   // vCPU) was derivable; otherwise the slide is omitted (no empty page).

@@ -487,7 +487,6 @@ const EMPTY_SIZING = Object.freeze({
     cpuUndersized: 0,
     memUndersized: 0,
     memStressed: 0,
-    cpuStressed: 0,
   }),
   thresholds: DEFAULT_SIZING_THRESHOLDS,
   snapshotCount: 0,

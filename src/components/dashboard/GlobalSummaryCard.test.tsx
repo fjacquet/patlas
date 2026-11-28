@@ -23,7 +23,6 @@ const globals: GlobalSummary = {
   vcpuAllocated: 300 as GlobalSummary['vcpuAllocated'],
   vramAllocatedMib: 524_288 as GlobalSummary['vramAllocatedMib'],
   mhzPerVcpu: 800,
-  vmsAboveReadinessWarning: 3,
   datastoreCount: 4,
   totalStorageMib: 2_097_152 as GlobalSummary['totalStorageMib'],
 }

@@ -12,7 +12,6 @@ const baseVm = {
   host: 'pve-1',
   vcpu: cores(2),
   vramMib: mib(4096),
-  cpuReadinessPercent: null,
   poweredOn: true,
   powerState: 'poweredOn' as const,
   template: false,

@@ -3,7 +3,6 @@ import type { AccountingMode, EsxAggregate } from '@/types/estate'
 import type { GuestRow } from '@/types/guest'
 import type { NodeRow } from '@/types/node'
 import { physicalGhz } from './ghz'
-import { readinessStats } from './vinfoMerge'
 
 /**
  * Per-ESX-host rollup (DSH-01 + Phase-3 inventory-tree consumer). Hosts
@@ -33,8 +32,6 @@ export const perEsx = (
     // Mode-aware allocation cohort (mirrors vinfoMerge: configured keeps
     // powered-off VMs; active/storage-realistic exclude them).
     const counted = mode === 'configured' ? allVms : allVms.filter((vm) => vm.poweredOn)
-    // readinessStats is always powered-on-only internally (ADR-0012).
-    const ready = readinessStats(allVms)
     return {
       hostName: h.hostName,
       cluster: h.cluster,
@@ -48,10 +45,6 @@ export const perEsx = (
       vramAllocatedMib: mib(counted.reduce((acc, vm) => acc + (vm.vramMib as number), 0)),
       cpuRatio: h.cpuRatio,
       ramRatio: h.ramRatio,
-      meanCpuReadinessPercent: ready.mean,
-      maxCpuReadinessPercent: ready.max,
-      vmsAboveReadinessWarning: ready.countAboveWarning,
-      readinessAvailable: ready.available,
       model: h.model,
       esxVersion: h.esxVersion,
       poweredOnVms: allVms.filter((vm) => vm.poweredOn).length,

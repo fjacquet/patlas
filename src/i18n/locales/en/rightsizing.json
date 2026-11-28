@@ -39,8 +39,7 @@
       "memOver": "Mem over",
       "cpuUnder": "CPU under",
       "memUnder": "Mem under",
-      "memStress": "Mem stress",
-      "cpuReady": "CPU ready"
+      "memStress": "Mem stress"
     }
   }
 }

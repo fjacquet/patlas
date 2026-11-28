@@ -12,7 +12,6 @@ const guest = (vmInstanceUuid: string, vmName = `vm-${vmInstanceUuid}`): GuestRo
   host: 'pve1',
   vcpu: CORES,
   vramMib: MS,
-  cpuReadinessPercent: null,
   powerState: 'poweredOn',
   template: false,
   poweredOn: true,

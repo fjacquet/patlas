@@ -11,7 +11,6 @@ const vinfo = (over: Partial<GuestRow> = {}): GuestRow => ({
   host: 'h1',
   vcpu: cores(4),
   vramMib: mib(8192),
-  cpuReadinessPercent: null,
   powerState: 'poweredOn',
   template: false,
   poweredOn: true,
@@ -70,7 +69,7 @@ describe('computeSizing oversize', () => {
 })
 
 describe('computeSizing stress', () => {
-  it('flags memStressed on ballooning and cpuStressed on CPU ready > 5%', () => {
+  it('flags memStressed on ballooning', () => {
     const max = maxVmUsageAcrossSnapshots([
       snap(
         [
@@ -85,18 +84,11 @@ describe('computeSizing stress', () => {
             cpuUsageMhz: null,
           },
         ],
-        [vinfo({ cpuReadinessPercent: 7 })],
+        [vinfo()],
       ),
     ])
-    const res = computeSizing(
-      [vinfo({ cpuReadinessPercent: 7 })],
-      [host()],
-      max,
-      DEFAULT_SIZING_THRESHOLDS,
-      1,
-    )
+    const res = computeSizing([vinfo()], [host()], max, DEFAULT_SIZING_THRESHOLDS, 1)
     expect(res.rows[0]?.flags.memStressed).toBe(true)
-    expect(res.rows[0]?.flags.cpuStressed).toBe(true)
     expect(res.counts.stressed).toBe(1)
   })
 })

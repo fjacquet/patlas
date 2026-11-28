@@ -11,7 +11,6 @@ export {
   type TaskTypeSummary,
 } from './backupCoverage'
 export { type ClusterHealth, computeClusterHealth } from './clusterHealth'
-export { CONTENTION_THRESHOLDS, TOP_N_DEFAULT } from './contention'
 export { buildDatastoreDetail, buildVmDetail } from './detailIndex'
 export {
   computeDiskHygiene,
@@ -81,5 +80,5 @@ export {
   type ThresholdFlags,
   type ThresholdInput,
 } from './thresholdFlags'
-export { aggregateVmsPerCluster, readinessStats, topReadinessVmsByCluster } from './vinfoMerge'
+export { aggregateVmsPerCluster } from './vinfoMerge'
 export { relinkBlankClusterDatastores, type VsanRelinkResult } from './vsanRelink'

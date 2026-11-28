@@ -26,7 +26,6 @@ const snap = (): Snapshot =>
         host: 'h1',
         vcpu: cores(4),
         vramMib: mib(8192),
-        cpuReadinessPercent: 7,
         powerState: 'poweredOn',
         template: false,
         poweredOn: true,

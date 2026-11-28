@@ -27,7 +27,6 @@ const vmRow = (i: number): GuestRow => ({
   host: `esx-${i % CLUSTERS}`,
   vcpu: cores(4),
   vramMib: mib(8192),
-  cpuReadinessPercent: null,
   poweredOn: i % 2 === 0,
   powerState: i % 2 === 0 ? 'poweredOn' : 'poweredOff',
   template: false,

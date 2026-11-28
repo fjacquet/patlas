@@ -24,8 +24,6 @@ export interface GuestRow {
   vcpu: Cores
   /** Allocated memory. Report "Memory" MB-cells reinterpreted as MiB. */
   vramMib: MiB
-  /** CPU Ready % from report quickStats (ADR-0012). null when not reported. */
-  cpuReadinessPercent: number | null
   /** Exact Proxmox guest power state. */
   powerState: VPowerState
   /** Template flag from the report. `false` when the column is absent. */
@@ -59,8 +57,7 @@ export interface GuestRow {
  * Kept SEPARATE from `GuestRow` (config/inventory) — config-vs-perf split.
  * Joined to a guest by identity (`vmInstanceUuid` →
  * `vmName+cluster`). Every metric is `null` when the cell is absent/blank
- * ("not derivable") — NEVER coerced to 0 (ADR-0012; same rule as
- * `cpuReadinessPercent`). Point-in-time per snapshot.
+ * ("not derivable") — NEVER coerced to 0 (ADR-0012). Point-in-time per snapshot.
  */
 export interface VmUsageRow {
   vmName: string

@@ -39,8 +39,7 @@
       "memOver": "RAM über",
       "cpuUnder": "CPU unter",
       "memUnder": "RAM unter",
-      "memStress": "RAM-Druck",
-      "cpuReady": "CPU ready"
+      "memStress": "RAM-Druck"
     }
   }
 }

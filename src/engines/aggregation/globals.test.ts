@@ -28,10 +28,6 @@ const cluster = (over: Partial<ClusterAggregate>): ClusterAggregate => ({
   capacityVcpu: cores(96),
   capacityRamMib: mib(524_288),
   mhzPerVcpu: 500,
-  meanCpuReadinessPercent: null,
-  maxCpuReadinessPercent: null,
-  vmsAboveReadinessWarning: 0,
-  readinessAvailable: false,
   ...over,
 })
 
@@ -48,9 +44,8 @@ describe('aggregateGlobals', () => {
     expect(g.physicalGhz as number).toBe(120)
   })
 
-  it('emptySummary is frozen with the null-not-zero readiness contract', () => {
+  it('emptySummary is frozen', () => {
     expect(Object.isFrozen(emptySummary)).toBe(true)
-    expect(emptySummary.vmsAboveReadinessWarning).toBeNull()
     expect(emptySummary.datastoreCount).toBe(0)
     expect(emptySummary.totalStorageMib as number).toBe(0)
   })
@@ -61,20 +56,8 @@ describe('aggregateGlobals', () => {
     expect(g.totalStorageMib as number).toBe(999)
   })
 
-  it('sums readiness across reporting clusters', () => {
-    const g = aggregateGlobals([
-      cluster({
-        cluster: 'A',
-        readinessAvailable: true,
-        vmsAboveReadinessWarning: 3,
-      }),
-      cluster({
-        cluster: 'B',
-        readinessAvailable: true,
-        vmsAboveReadinessWarning: 2,
-      }),
-    ])
-    expect(g.vmsAboveReadinessWarning).toBe(5)
+  it('derives mean ratios from the cluster rollups', () => {
+    const g = aggregateGlobals([cluster({ cluster: 'A' }), cluster({ cluster: 'B' })])
     expect(g.meanCpuRatio).toBeGreaterThan(0)
     expect(g.meanRamRatio).toBeGreaterThan(0)
   })

@@ -16,7 +16,6 @@ export type {
   RrdNodeStat,
   RrdStorageGrowth,
   RrdStorageProjection,
-  TopReadinessVm,
   TrendDelta,
   TrendHeadline,
   TrendPoint,

@@ -41,7 +41,6 @@ const snap = (): Snapshot =>
         host: 'pve-node-1',
         vcpu: cores(2),
         vramMib: mib(4096),
-        cpuReadinessPercent: null,
         powerState: 'poweredOn' as const,
         template: false,
         poweredOn: true,

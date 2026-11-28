@@ -70,7 +70,6 @@ export const GuestRowSchema: z.ZodType<GuestRow> = z.object({
   host: z.string().trim(),
   vcpu: CoresSchema,
   vramMib: MibSchema,
-  cpuReadinessPercent: z.number().min(0).max(200).nullable(),
   powerState: z.enum(['poweredOn', 'poweredOff', 'suspended']),
   template: z.boolean(),
   poweredOn: z.boolean(),

@@ -1,7 +1,6 @@
 import type { GuestRow } from '@/types/guest'
 import type { NodeRow } from '@/types/node'
 import type { Snapshot } from '@/types/snapshot'
-import { CONTENTION_THRESHOLDS } from './contention'
 
 /**
  * Pure right-sizing/stress engine — mirrors `thresholdFlags.ts` +
@@ -29,8 +28,7 @@ export interface SizingThresholds {
 }
 
 /** RVTools-rightsizing defaults. Single source of truth — the store
- *  re-exports this (the `DEFAULT_THRESHOLDS` pattern). CPU-Ready stress
- *  reuses `CONTENTION_THRESHOLDS.warning`, so it is NOT duplicated here. */
+ *  re-exports this (the `DEFAULT_THRESHOLDS` pattern). */
 export const DEFAULT_SIZING_THRESHOLDS: SizingThresholds = {
   cpuOversizePct: 10,
   memOversizePct: 20,
@@ -46,7 +44,6 @@ export interface SizingFlags {
   cpuUndersized: boolean
   memUndersized: boolean
   memStressed: boolean
-  cpuStressed: boolean
 }
 
 export interface VmSizing {
@@ -60,7 +57,6 @@ export interface VmSizing {
   memConsumedPct: number | null
   balloonedMib: number | null
   swappedMib: number | null
-  cpuReadinessPercent: number | null
   sampleBasis: 'single' | 'max-of-N'
   flags: SizingFlags
 }
@@ -74,7 +70,6 @@ export interface SizingCounts {
   cpuUndersized: number
   memUndersized: number
   memStressed: number
-  cpuStressed: number
 }
 
 export interface EstateSizing {
@@ -167,7 +162,6 @@ export const computeSizing = (
     cpuUndersized: 0,
     memUndersized: 0,
     memStressed: 0,
-    cpuStressed: 0,
   }
 
   for (const v of vinfo) {
@@ -181,7 +175,6 @@ export const computeSizing = (
     const memConsumedPct = memPct(u?.consumedMib ?? null, vramN)
     const ballooned = u?.balloonedMib ?? null
     const swapped = u?.swappedMib ?? null
-    const ready = v.cpuReadinessPercent
 
     const flags: SizingFlags = {
       cpuOversized: cpuUtilPct !== null && cpuUtilPct <= thresholds.cpuOversizePct,
@@ -191,7 +184,6 @@ export const computeSizing = (
       memStressed:
         (ballooned !== null && ballooned > thresholds.balloonMib) ||
         (swapped !== null && swapped > thresholds.swapMib),
-      cpuStressed: ready !== null && ready > CONTENTION_THRESHOLDS.warning,
     }
 
     if (flags.cpuOversized) counts.cpuOversized += 1
@@ -199,10 +191,9 @@ export const computeSizing = (
     if (flags.cpuUndersized) counts.cpuUndersized += 1
     if (flags.memUndersized) counts.memUndersized += 1
     if (flags.memStressed) counts.memStressed += 1
-    if (flags.cpuStressed) counts.cpuStressed += 1
     if (flags.cpuOversized || flags.memOversized) counts.oversized += 1
     if (flags.cpuUndersized || flags.memUndersized) counts.undersized += 1
-    if (flags.memStressed || flags.cpuStressed) counts.stressed += 1
+    if (flags.memStressed) counts.stressed += 1
 
     rows.push({
       vmName: v.vmName,
@@ -215,7 +206,6 @@ export const computeSizing = (
       memConsumedPct,
       balloonedMib: ballooned,
       swappedMib: swapped,
-      cpuReadinessPercent: ready,
       sampleBasis: basis,
       flags,
     })
