@@ -24,7 +24,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: 'Ubuntu Linux (64-bit)',
   osTools: '',
-  vmBiosUuid: 'uuid-1',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -78,15 +77,12 @@ describe('mergeSnapshotsToEstate — guests and nodes', () => {
   it('merges 2 snapshots: guests and nodes concatenate, VM total = sum', () => {
     const a = snap({
       id: 'a',
-      guests: [
-        vm({ vmName: 'a1', cluster: 'CL', vmBiosUuid: 'a1' }),
-        vm({ vmName: 'a2', cluster: 'CL', vmBiosUuid: 'a2' }),
-      ],
+      guests: [vm({ vmName: 'a1', cluster: 'CL' }), vm({ vmName: 'a2', cluster: 'CL' })],
       nodes: [host({ hostName: 'esx-a', cluster: 'CL' })],
     })
     const b = snap({
       id: 'b',
-      guests: [vm({ vmName: 'b1', cluster: 'CL', vmBiosUuid: 'b1' })],
+      guests: [vm({ vmName: 'b1', cluster: 'CL' })],
       nodes: [host({ hostName: 'esx-b', cluster: 'CL' })],
     })
     const merged = mergeSnapshotsToEstate([a, b])
@@ -97,7 +93,7 @@ describe('mergeSnapshotsToEstate — guests and nodes', () => {
   it('passes rows through as the SAME object reference and never mutates input', () => {
     const a = snap({
       id: 'a',
-      guests: [vm({ vmName: 'a1', cluster: 'ONLY_A', vmBiosUuid: 'a1' })],
+      guests: [vm({ vmName: 'a1', cluster: 'ONLY_A' })],
       nodes: [host({ cluster: 'ONLY_A' })],
     })
     const merged = mergeSnapshotsToEstate([a])
@@ -108,16 +104,16 @@ describe('mergeSnapshotsToEstate — guests and nodes', () => {
 })
 
 describe('mergeSnapshotsToEstate — VM dedupe', () => {
-  it('keeps a VM that appears in two reports (same vmBiosUuid) exactly once', () => {
+  it('keeps a VM that appears in two reports (same name+cluster) exactly once', () => {
     const a = snap({
       id: 'a',
-      guests: [vm({ vmName: 'mover', cluster: 'CA', vmBiosUuid: 'shared-uuid' })],
+      guests: [vm({ vmName: 'mover', cluster: 'CA' })],
       nodes: [host({ cluster: 'CA' })],
     })
     const b = snap({
       id: 'b',
-      guests: [vm({ vmName: 'mover', cluster: 'CB', vmBiosUuid: 'shared-uuid' })],
-      nodes: [host({ cluster: 'CB' })],
+      guests: [vm({ vmName: 'mover', cluster: 'CA' })],
+      nodes: [host({ cluster: 'CA' })],
     })
     const merged = mergeSnapshotsToEstate([a, b])
     expect(merged.guests).toHaveLength(1) // first occurrence wins
@@ -127,10 +123,7 @@ describe('mergeSnapshotsToEstate — VM dedupe', () => {
   it('blank vmBiosUuid falls back to (vmName, cluster) — distinct VMs kept', () => {
     const a = snap({
       id: 'a',
-      guests: [
-        vm({ vmName: 'no-uuid', cluster: 'CA', vmBiosUuid: '' }),
-        vm({ vmName: 'no-uuid', cluster: 'CB', vmBiosUuid: '' }),
-      ],
+      guests: [vm({ vmName: 'no-uuid', cluster: 'CA' }), vm({ vmName: 'no-uuid', cluster: 'CB' })],
       nodes: [host({ cluster: 'CA' }), host({ cluster: 'CB' })],
     })
     expect(mergeSnapshotsToEstate([a]).guests).toHaveLength(2)
@@ -139,10 +132,7 @@ describe('mergeSnapshotsToEstate — VM dedupe', () => {
   it('blank vmBiosUuid with identical fallback key collapses to one', () => {
     const a = snap({
       id: 'a',
-      guests: [
-        vm({ vmName: 'dup', cluster: 'CA', vmBiosUuid: '' }),
-        vm({ vmName: 'dup', cluster: 'CA', vmBiosUuid: '' }),
-      ],
+      guests: [vm({ vmName: 'dup', cluster: 'CA' }), vm({ vmName: 'dup', cluster: 'CA' })],
       nodes: [host({ cluster: 'CA' })],
     })
     expect(mergeSnapshotsToEstate([a]).guests).toHaveLength(1)

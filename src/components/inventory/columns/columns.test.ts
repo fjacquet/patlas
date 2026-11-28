@@ -123,7 +123,7 @@ describe('datastoreColumns (INV-04 — EstateView.datastores verbatim, scope-agn
 })
 
 // ── NAA-preserved assertion ───────────────────────────────────────────
-// Drive buildEstateView on a shared-LUN fixture (same `naa` across two
+// Drive buildEstateView on a shared-LUN fixture (same datastore name across two
 // clusters) and assert the datastore table consumes ONE deduped row with
 // sharedDuplicateCount > 1 — proving no re-derivation widened the dedupe
 // (Moderate-11 / 03-RESEARCH Anti-Pattern line 232 / ROADMAP Phase-3 #5).
@@ -157,7 +157,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: 'Ubuntu Linux (64-bit)',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(40_960),
@@ -193,18 +192,16 @@ const sharedLunSnapshot = (): Snapshot => ({
       capacityMib: mib(1000),
       freeMib: mib(400),
       provisionedMib: mib(800),
-      naa: 'naa.s',
       type: 'VMFS',
       hosts: '',
       clusterName: 'C1',
     },
     {
-      name: 'ds-shared-clusterview',
+      name: 'ds-shared',
       role: 'other',
       capacityMib: mib(1000),
       freeMib: mib(400),
       provisionedMib: mib(800),
-      naa: 'naa.s',
       type: 'VMFS',
       hosts: '',
       clusterName: 'C2',
@@ -215,7 +212,6 @@ const sharedLunSnapshot = (): Snapshot => ({
       capacityMib: mib(500),
       freeMib: mib(100),
       provisionedMib: mib(450),
-      naa: 'naa.t',
       type: 'NFS',
       hosts: '',
       clusterName: '',
@@ -230,9 +226,9 @@ const sharedLunSnapshot = (): Snapshot => ({
 describe('datastore table consumes NAA dedupe verbatim (Moderate-11 / ROADMAP #5)', () => {
   it('a shared LUN is ONE row with sharedDuplicateCount > 1 — never re-derived', () => {
     const view = buildEstateView(sharedLunSnapshot(), 'active')
-    // perDatastore already deduped: naa.s + naa.t = 2 entries.
+    // perDatastore already deduped: ds-shared + ds-local = 2 entries.
     expect(view.datastores).toHaveLength(2)
-    const shared = view.datastores.find((d) => d.key === 'naa.s')
+    const shared = view.datastores.find((d) => d.key === 'ds-shared')
     expect(shared).toBeDefined()
     expect(shared?.sharedDuplicateCount).toBeGreaterThan(1)
     // Capacity taken from the FIRST row, NEVER summed (no double-count).
@@ -242,7 +238,7 @@ describe('datastore table consumes NAA dedupe verbatim (Moderate-11 / ROADMAP #5
     // row for the shared LUN (the ColumnDef does not re-key/re-group).
     const keyCol = first(datastoreColumns.filter((c) => c.id === 'key'))
     expect(keyCol.enableHiding).toBe(false)
-    const sharedRows = view.datastores.filter((d) => d.key === 'naa.s')
+    const sharedRows = view.datastores.filter((d) => d.key === 'ds-shared')
     expect(sharedRows).toHaveLength(1)
   })
 })

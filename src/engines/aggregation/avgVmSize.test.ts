@@ -15,7 +15,6 @@ const vm = (over: Partial<GuestRow> = {}): GuestRow => ({
   poweredOn: true,
   osConfig: '',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(0),

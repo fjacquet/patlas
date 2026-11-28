@@ -17,7 +17,6 @@ const vm = (over: Partial<GuestRow>): GuestRow => ({
   template: false,
   osConfig: '',
   osTools: '',
-  vmBiosUuid: '',
   vmInstanceUuid: '',
   guestType: 'qemu',
   provisionedMib: mib(1000),
@@ -31,7 +30,6 @@ const ds = (over: Partial<StorageRow>): StorageRow => ({
   capacityMib: mib(1000),
   freeMib: mib(400),
   provisionedMib: mib(600),
-  naa: null,
   type: 'VMFS',
   role: 'other',
   hosts: '1',
@@ -67,13 +65,13 @@ describe('storageByX — two lenses, reconcile to estate (D-07/D-08)', () => {
     expect(out.estate.inUseMib as number).toBe(800)
   })
 
-  it('a shared LUN (same NAA, 2 rows) is counted once — no double-count', () => {
+  it('a datastore listed twice (same name, 2 rows) is counted once — no double-count', () => {
     const out = storageByX(
       {
         guests: [],
         storages: [
-          ds({ name: 'view-a', naa: 'naa.shared', capacityMib: mib(1000), freeMib: mib(250) }),
-          ds({ name: 'view-b', naa: 'naa.shared', capacityMib: mib(1000), freeMib: mib(250) }),
+          ds({ name: 'view-a', capacityMib: mib(1000), freeMib: mib(250) }),
+          ds({ name: 'view-a', capacityMib: mib(1000), freeMib: mib(250) }),
         ],
       },
       'active',
@@ -105,7 +103,7 @@ describe('storageByX — two lenses, reconcile to estate (D-07/D-08)', () => {
     const out = storageByX(
       {
         guests: [],
-        storages: [ds({ name: 'BLANK_DS', naa: null, clusterName: '', capacityMib: mib(2000) })],
+        storages: [ds({ name: 'BLANK_DS', clusterName: '', capacityMib: mib(2000) })],
       },
       'active',
       vsan,
@@ -124,7 +122,7 @@ describe('storageByX — two lenses, reconcile to estate (D-07/D-08)', () => {
     const out = storageByX(
       {
         guests: [],
-        storages: [ds({ name: 'SHARED_DS', naa: null, clusterName: '', capacityMib: mib(5000) })],
+        storages: [ds({ name: 'SHARED_DS', clusterName: '', capacityMib: mib(5000) })],
       },
       'active',
       vsan,

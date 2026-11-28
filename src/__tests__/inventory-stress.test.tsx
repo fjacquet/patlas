@@ -87,7 +87,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
       poweredOn: !poweredOff,
       osConfig,
       osTools: osConfig,
-      vmBiosUuid: `bios-${i}`,
       vmInstanceUuid: `inst-${i}`,
       provisionedMib: mib(1_024 * ((i % 8) + 1)),
       inUseMib: mib(512 * ((i % 8) + 1)),

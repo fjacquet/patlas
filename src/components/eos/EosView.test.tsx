@@ -47,7 +47,6 @@ const snap = (): Snapshot =>
         poweredOn: true,
         osConfig: 'Debian 12',
         osTools: 'Debian 12',
-        vmBiosUuid: '',
         vmInstanceUuid: 'vm-101',
         provisionedMib: mib(20480),
         inUseMib: mib(5120),

@@ -29,7 +29,6 @@ const snapshot = (): Snapshot =>
         template: false,
         osConfig: 'RHEL 8',
         osTools: '',
-        vmBiosUuid: 'b1',
         vmInstanceUuid: '',
         provisionedMib: mib(100),
         inUseMib: mib(50),

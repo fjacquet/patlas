@@ -297,8 +297,6 @@ export interface StorageRow {
   capacityMib: MiB
   freeMib: MiB
   provisionedMib: MiB
-  /** NAA / UUID identity key (null when the column is absent). */
-  naa: string | null
   /** VMFS, NFS, vSAN, … */
   type: string
   /** cv4pve storage role (see {@link StorageRole}); `'other'` when unknown. */

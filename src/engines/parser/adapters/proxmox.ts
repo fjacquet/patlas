@@ -277,7 +277,6 @@ const mapGuestRow = (
     poweredOn: powerState === 'poweredOn',
     osConfig: os,
     osTools: os,
-    vmBiosUuid: '',
     vmInstanceUuid: readString(readCol(row, cols.vmId)),
     provisionedMib: gibToMib(gib(Math.max(0, readNumber(readCol(row, cols.diskSizeGib))))),
     inUseMib: gibToMib(gib(Math.max(0, readNumber(readCol(row, cols.diskUsageGib))))),
@@ -344,7 +343,6 @@ export const adaptProxmoxStorages = (sheet: ParsedSheet | undefined): StorageRow
         capacityMib: gibToMib(gib(cap)),
         freeMib: gibToMib(gib(Math.max(0, cap - used))),
         provisionedMib: gibToMib(gib(used)),
-        naa: null,
         type: pluginType,
         role: classifyStorageRole(
           pluginType,
@@ -509,7 +507,6 @@ const mapUsageRow = (
   return {
     vmName: readString(readCol(row, cols.vmName)),
     cluster: clusterName,
-    vmBiosUuid: '',
     vmInstanceUuid: readString(readCol(row, cols.vmId)),
     activeMib: null,
     consumedMib: memGib === null ? null : gibToMib(gib(memGib)),

@@ -102,13 +102,8 @@ const EMPTY_MERGED: MergedEstate = {
   proxmoxPoolMembers: [],
 }
 
-/**
- * First-occurrence-wins VM dedupe key: the guest `vmBiosUuid` when present, so
- * a VM that appears in two reports collapses; else `(vmName, cluster)` so
- * distinct VMs are not merged.
- */
-const vmDedupeKey = (row: GuestRow): string =>
-  row.vmBiosUuid.trim() !== '' ? `uuid:${row.vmBiosUuid}` : `fallback:${row.vmName} ${row.cluster}`
+/** First-occurrence-wins VM dedupe key: a VM seen in two reports collapses. */
+const vmDedupeKey = (row: GuestRow): string => `${row.vmName} ${row.cluster}`
 
 /**
  * Merge N selected snapshots into one estate: guests are deduped

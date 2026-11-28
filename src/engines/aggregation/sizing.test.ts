@@ -17,7 +17,6 @@ const vinfo = (over: Partial<GuestRow> = {}): GuestRow => ({
   poweredOn: true,
   osConfig: '',
   osTools: '',
-  vmBiosUuid: 'b1',
   vmInstanceUuid: 'i1',
   guestType: 'qemu',
   provisionedMib: mib(0),
@@ -54,7 +53,6 @@ describe('computeSizing oversize', () => {
         {
           vmName: 'web01',
           cluster: 'C1',
-          vmBiosUuid: 'b1',
           vmInstanceUuid: 'i1',
           activeMib: mib(1024),
           consumedMib: mib(2048),
@@ -82,7 +80,6 @@ describe('computeSizing stress', () => {
           {
             vmName: 'web01',
             cluster: 'C1',
-            vmBiosUuid: 'b1',
             vmInstanceUuid: 'i1',
             activeMib: null,
             consumedMib: null,
@@ -123,7 +120,6 @@ describe('computeSizing null-discipline + guards', () => {
           {
             vmName: 'web01',
             cluster: 'C1',
-            vmBiosUuid: 'b1',
             vmInstanceUuid: 'i1',
             activeMib: mib(10),
             consumedMib: null,
@@ -152,7 +148,6 @@ describe('computeSizing null-discipline + guards', () => {
           {
             vmName: 'web01',
             cluster: 'C1',
-            vmBiosUuid: 'b1',
             vmInstanceUuid: 'i1',
             activeMib: mib(1),
             consumedMib: null,
@@ -182,7 +177,6 @@ describe('maxVmUsageAcrossSnapshots', () => {
         {
           vmName: 'web01',
           cluster: 'C1',
-          vmBiosUuid: 'b1',
           vmInstanceUuid: 'i1',
           activeMib: mib(1000),
           consumedMib: null,
@@ -195,7 +189,6 @@ describe('maxVmUsageAcrossSnapshots', () => {
         {
           vmName: 'web01',
           cluster: 'C1',
-          vmBiosUuid: 'b1',
           vmInstanceUuid: 'i1',
           activeMib: mib(3000),
           consumedMib: null,
@@ -218,7 +211,6 @@ describe('maxVmUsageAcrossSnapshots', () => {
           {
             vmName: 'web01',
             cluster: 'C1',
-            vmBiosUuid: 'b1',
             vmInstanceUuid: 'i1',
             activeMib: mib(9999),
             consumedMib: null,

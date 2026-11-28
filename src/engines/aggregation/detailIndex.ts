@@ -33,7 +33,7 @@ const hostCountOf = (raw: string): number | null => {
   return Number.isFinite(n) && n >= 0 ? Math.trunc(n) : null
 }
 
-const dedupeKey = (row: StorageRow): string => row.naa ?? row.name
+const dedupeKey = (row: StorageRow): string => row.name
 
 export const buildDatastoreDetail = (
   datastores: DatastoreAggregate[],

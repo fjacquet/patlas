@@ -120,7 +120,7 @@ export const storageByX = (
   const clusterByKey = new Map<string, string>()
   const excluded = new Set<string>()
   for (const row of merged.storages) {
-    const key = row.naa ?? row.name
+    const key = row.name
     if (clusterByKey.has(key) || excluded.has(key)) continue
     if (row.clusterName.trim() !== '') {
       clusterByKey.set(key, row.clusterName.trim())

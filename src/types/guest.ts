@@ -38,8 +38,6 @@ export interface GuestRow {
   osConfig: string
   /** `OS according to the guest agent` (the running guest OS). */
   osTools: string
-  /** Guest BIOS UUID — Phase 4 multi-cluster identity key. */
-  vmBiosUuid: string
   /** Guest instance UUID. */
   vmInstanceUuid: string
   /** Provisioned storage. Report "Provisioned MB" reinterpreted as MiB. */
@@ -59,7 +57,7 @@ export interface GuestRow {
 /**
  * Per-guest RUNTIME/perf metrics from the Proxmox report memory and CPU sheets.
  * Kept SEPARATE from `GuestRow` (config/inventory) — config-vs-perf split.
- * Joined to a guest by identity (`vmInstanceUuid` → `vmBiosUuid` →
+ * Joined to a guest by identity (`vmInstanceUuid` →
  * `vmName+cluster`). Every metric is `null` when the cell is absent/blank
  * ("not derivable") — NEVER coerced to 0 (ADR-0012; same rule as
  * `cpuReadinessPercent`). Point-in-time per snapshot.
@@ -67,7 +65,6 @@ export interface GuestRow {
 export interface VmUsageRow {
   vmName: string
   cluster: string
-  vmBiosUuid: string
   vmInstanceUuid: string
   /** vMemory `Active` — guest working set (MiB). null when absent. */
   activeMib: MiB | null

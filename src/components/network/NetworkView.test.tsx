@@ -18,7 +18,6 @@ const baseVm = {
   template: false,
   osConfig: 'Debian 12',
   osTools: '',
-  vmBiosUuid: 'b1',
   vmInstanceUuid: '',
   provisionedMib: mib(100),
   inUseMib: mib(50),

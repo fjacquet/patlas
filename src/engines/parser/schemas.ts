@@ -76,7 +76,6 @@ export const GuestRowSchema: z.ZodType<GuestRow> = z.object({
   poweredOn: z.boolean(),
   osConfig: z.string().trim(),
   osTools: z.string().trim(),
-  vmBiosUuid: z.string().trim(),
   vmInstanceUuid: z.string().trim(),
   provisionedMib: MibSchema,
   inUseMib: MibSchema,
@@ -110,7 +109,6 @@ export const StorageRowSchema: z.ZodType<StorageRow> = z.object({
   capacityMib: MibSchema,
   freeMib: MibSchema,
   provisionedMib: MibSchema,
-  naa: z.string().trim().min(1).nullable(),
   type: z.string().trim(),
   role: z.enum(['vmdata', 'backup', 'local', 'other']),
   // Empty string allowed — not every datastore lists its host set.
@@ -223,7 +221,6 @@ export const ProxmoxTaskRowSchema: z.ZodType<ProxmoxTaskRow> = z.object({
 export const VmUsageRowSchema: z.ZodType<VmUsageRow> = z.object({
   vmName: z.string().trim().min(1),
   cluster: z.string().trim(),
-  vmBiosUuid: z.string().trim(),
   vmInstanceUuid: z.string().trim(),
   activeMib: NullableMibSchema,
   consumedMib: NullableMibSchema,

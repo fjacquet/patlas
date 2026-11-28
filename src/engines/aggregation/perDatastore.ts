@@ -18,7 +18,7 @@ import type { StorageRow } from '@/types/snapshot'
 /** The Moderate-11 dedupe key for a datastore row (`naa ?? name`). One
  *  shared LUN collapses to one key; reused estate-wide AND within a cluster
  *  so per-cluster and global counts use the SAME identity rule. */
-const dedupeKey = (row: StorageRow): string => row.naa ?? row.name
+const dedupeKey = (row: StorageRow): string => row.name
 
 /**
  * Split a RVTools `Hosts` cell into individual host names. RVTools emits

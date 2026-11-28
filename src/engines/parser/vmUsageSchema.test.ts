@@ -6,7 +6,6 @@ describe('VmUsageRowSchema', () => {
     const r = VmUsageRowSchema.parse({
       vmName: 'web01',
       cluster: 'C1',
-      vmBiosUuid: 'b',
       vmInstanceUuid: 'i',
       activeMib: 1024,
       consumedMib: 2048,
@@ -22,7 +21,6 @@ describe('VmUsageRowSchema', () => {
     const r = VmUsageRowSchema.parse({
       vmName: 'web01',
       cluster: 'C1',
-      vmBiosUuid: '',
       vmInstanceUuid: '',
       activeMib: null,
       consumedMib: null,
@@ -38,7 +36,6 @@ describe('VmUsageRowSchema', () => {
     const res = VmUsageRowSchema.safeParse({
       vmName: 'x',
       cluster: 'C1',
-      vmBiosUuid: '',
       vmInstanceUuid: '',
       activeMib: -1,
       consumedMib: null,

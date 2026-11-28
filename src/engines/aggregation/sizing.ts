@@ -94,14 +94,10 @@ export interface MaxUsage {
   cpuUsageMhz: number | null
 }
 
-/** Identity key for joining usage to a VM (instance uuid → bios uuid →
- *  name+cluster). Matches the parser's `usageIdentity`. */
-const identity = (r: {
-  vmInstanceUuid: string
-  vmBiosUuid: string
-  vmName: string
-  cluster: string
-}): string => r.vmInstanceUuid || r.vmBiosUuid || `${r.vmName}::${r.cluster}`
+/** Identity key for joining usage to a VM (VMID → name+cluster). Matches the
+ *  parser's `usageIdentity`. */
+const identity = (r: { vmInstanceUuid: string; vmName: string; cluster: string }): string =>
+  r.vmInstanceUuid || `${r.vmName}::${r.cluster}`
 
 /** Max of two nullable numbers, treating `null` as "no sample". */
 const maxN = (a: number | null, b: number | null): number | null =>

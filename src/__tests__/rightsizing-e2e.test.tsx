@@ -104,7 +104,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
       poweredOn: !poweredOff,
       osConfig: 'Debian GNU/Linux 12',
       osTools: 'Debian GNU/Linux 12',
-      vmBiosUuid: `bios-${i}`,
       vmInstanceUuid: `inst-${i}`,
       provisionedMib: mib(vramN * 2),
       inUseMib: mib(vramN),
@@ -119,7 +118,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
         vmUsage.push({
           vmName: name,
           cluster,
-          vmBiosUuid: `bios-${i}`,
           vmInstanceUuid: `inst-${i}`,
           activeMib: mib(50), // 20% of 512 MiB
           consumedMib: mib(80),
@@ -132,7 +130,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
         vmUsage.push({
           vmName: name,
           cluster,
-          vmBiosUuid: `bios-${i}`,
           vmInstanceUuid: `inst-${i}`,
           activeMib: mib(3_800), // ~92% of 4096 MiB
           consumedMib: mib(3_900),
@@ -145,7 +142,6 @@ function makeProxmoxEstate(vmCount: number): Snapshot {
         vmUsage.push({
           vmName: name,
           cluster,
-          vmBiosUuid: `bios-${i}`,
           vmInstanceUuid: `inst-${i}`,
           activeMib: mib(1_200),
           consumedMib: mib(1_800),
