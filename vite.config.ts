@@ -15,6 +15,14 @@ const base = process.env.VITE_BASE ?? '/patlas/'
 export default defineConfig({
   base,
   plugins: [
+    // The dev server injects an inline React-refresh script, so index.html keeps
+    // 'unsafe-inline' for scripts; the production build has none, so drop it.
+    {
+      name: 'strict-script-csp',
+      apply: 'build',
+      transformIndexHtml: (html) =>
+        html.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'"),
+    },
     react(),
     tailwindcss(),
     // ADR-0001 SW exception — injectManifest (our audited src/sw.ts, not a

@@ -6,8 +6,9 @@
       Privacy invariant — defense in depth (ADR-0001). `connect-src 'self'`
       is the principal PRV-02 directive: the browser refuses any cross-origin
       fetch/XHR/WebSocket/sendBeacon before the runtime guard even runs.
-      'unsafe-inline' (script) covers the FOUC theme-init script — the HTML is
-      the trust boundary; no third-party scripts are bundled.
+      'unsafe-inline' (script) is for the dev server's inline React-refresh
+      script only; vite.config.ts strips it from the production build (the
+      FOUC theme-init script is an external file). No third-party scripts.
       'worker-src self blob:' is required for Vite's dev worker bootstrap.
     -->
     <meta
