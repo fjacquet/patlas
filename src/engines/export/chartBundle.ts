@@ -186,7 +186,7 @@ export function buildChartBundle(
         vmCount: L.trend.vmCount,
         poweredOnVms: L.trend.poweredOnVms,
         tooltipDate: '{{date}}',
-        tooltipMeta: '{{cluster}} · {{version}}',
+        tooltipMeta: '{{cluster}}',
       },
       BCP47[locale],
     )

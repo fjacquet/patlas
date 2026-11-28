@@ -192,19 +192,8 @@ export interface Snapshot {
   fileSize: Bytes
   capturedAt: Date
   vCenterLabel: string
-  /** 'unknown' | '3.10' | '3.11' | '4.0' | '4.4' | '4.4.0' | future builds. */
-  rvtoolsVersion: string
   parsedAt: Date
   source: 'proxmox'
-  /** vCenter instance UUID from `vInfo.VI SDK UUID`; null when absent. */
-  viSdkUuid: string | null
-  /**
-   * Per-vCenter `vMetaData` entries. RVTools 4.x emits one row per vCenter
-   * in a columnar sheet (so a single workbook with 3 vCenters yields 3
-   * entries); legacy Property/Value exports collapse to a single entry.
-   * Empty when the `vMetaData` sheet is absent. (Phase 4 MVC-04.)
-   */
-  vMetaData: VMetaDataEntry[]
   /** Proxmox guest rows (VMs + LXC containers) from the report `VMs` + `Containers` sheets. */
   guests: GuestRow[]
   /** Proxmox node rows from the report `Nodes` sheet. */
@@ -405,31 +394,6 @@ export interface VmNicRow {
   tag: number | null
   /** NIC model (e.g. 'virtio', 'e1000'). */
   model: string
-}
-
-/**
- * One `vMetaData` entry — per vCenter. RVTools 4.x exports a columnar
- * `vMetaData` sheet with one row per vCenter (`Server`, `RVTools version`,
- * `xlsx creation datetime`); pre-4.x exports a single Property/Value sheet
- * which collapses to a single entry with an empty `server`.
- */
-export interface VMetaDataEntry {
-  /** RVTools `Server` (vCenter FQDN/IP). `''` for legacy Property/Value. */
-  server: string
-  /** RVTools `RVTools version` (e.g. `4.7.1.4`). `null` when absent. */
-  rvtoolsVersion: string | null
-  /** RVTools `xlsx creation datetime` / `Exported Timestamp`. `null` absent. */
-  exportedTimestamp: string | null
-}
-
-/**
- * The RVTools `vMetaData` sheet, normalized to a per-vCenter entry list
- * (one entry per vCenter for 4.x columnar; a single entry for legacy
- * Property/Value). `entries` is never `undefined` — `[]` when the sheet is
- * absent.
- */
-export interface VMetaDataRow {
-  entries: VMetaDataEntry[]
 }
 
 /** A row from the Proxmox report `Issues` sheet. */

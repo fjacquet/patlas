@@ -21,8 +21,6 @@ const vm = (name: string, vcpu: number, vramMib: number) => ({
   osTools: '',
   vmBiosUuid: '',
   vmInstanceUuid: name,
-  viSdkUuid: '',
-  viSdkServer: '',
   guestType: 'qemu',
   provisionedMib: mib(0),
   inUseMib: mib(0),
@@ -36,11 +34,8 @@ const snap = (): Snapshot =>
     fileSize: bytes(1),
     capturedAt: new Date('2026-01-01'),
     vCenterLabel: 'vc',
-    rvtoolsVersion: '4.7.1.4',
     parsedAt: new Date('2026-01-02'),
     source: 'proxmox',
-    viSdkUuid: null,
-    vMetaData: [],
     guests: [vm('small-01', 4, 8192), vm('monster-01', 32, 16384)],
     nodes: [
       {

@@ -10,7 +10,6 @@ import deEos from './locales/de/eos.json'
 import deGovernance from './locales/de/governance.json'
 import deInventory from './locales/de/inventory.json'
 import deMonstervm from './locales/de/monstervm.json'
-import deMvc from './locales/de/mvc.json'
 import deNetwork from './locales/de/network.json'
 import dePptx from './locales/de/pptx.json'
 import deProtection from './locales/de/protection.json'
@@ -32,7 +31,6 @@ import enEos from './locales/en/eos.json'
 import enGovernance from './locales/en/governance.json'
 import enInventory from './locales/en/inventory.json'
 import enMonstervm from './locales/en/monstervm.json'
-import enMvc from './locales/en/mvc.json'
 import enNetwork from './locales/en/network.json'
 import enPptx from './locales/en/pptx.json'
 import enProtection from './locales/en/protection.json'
@@ -54,7 +52,6 @@ import frEos from './locales/fr/eos.json'
 import frGovernance from './locales/fr/governance.json'
 import frInventory from './locales/fr/inventory.json'
 import frMonstervm from './locales/fr/monstervm.json'
-import frMvc from './locales/fr/mvc.json'
 import frNetwork from './locales/fr/network.json'
 import frPptx from './locales/fr/pptx.json'
 import frProtection from './locales/fr/protection.json'
@@ -76,7 +73,6 @@ import itEos from './locales/it/eos.json'
 import itGovernance from './locales/it/governance.json'
 import itInventory from './locales/it/inventory.json'
 import itMonstervm from './locales/it/monstervm.json'
-import itMvc from './locales/it/mvc.json'
 import itNetwork from './locales/it/network.json'
 import itPptx from './locales/it/pptx.json'
 import itProtection from './locales/it/protection.json'
@@ -107,7 +103,6 @@ export const NAMESPACES = [
   'upload',
   'dashboard',
   'inventory',
-  'mvc',
   'alloc',
   'rci',
   'eos',
@@ -134,7 +129,6 @@ export const resources = {
     upload: enUpload,
     dashboard: enDashboard,
     inventory: enInventory,
-    mvc: enMvc,
     alloc: enAlloc,
     rci: enRci,
     eos: enEos,
@@ -158,7 +152,6 @@ export const resources = {
     upload: frUpload,
     dashboard: frDashboard,
     inventory: frInventory,
-    mvc: frMvc,
     alloc: frAlloc,
     rci: frRci,
     eos: frEos,
@@ -182,7 +175,6 @@ export const resources = {
     upload: deUpload,
     dashboard: deDashboard,
     inventory: deInventory,
-    mvc: deMvc,
     alloc: deAlloc,
     rci: deRci,
     eos: deEos,
@@ -206,7 +198,6 @@ export const resources = {
     upload: itUpload,
     dashboard: itDashboard,
     inventory: itInventory,
-    mvc: itMvc,
     alloc: itAlloc,
     rci: itRci,
     eos: itEos,

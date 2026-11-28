@@ -4,4 +4,3 @@
  * `buildEstateView`. Mirrors the `engines/aggregation/index.ts` barrel.
  */
 export { type MergedEstate, mergeSnapshotsToEstate } from './mergeSnapshotsToEstate'
-export { buildVCenterIndex, type VCenterEntry } from './vCenterIndex'

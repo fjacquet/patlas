@@ -31,7 +31,6 @@
     "card": {
       "vCenterLabel": "Cluster",
       "capturedAt": "Erfasst",
-      "rvtoolsVersion": "Proxmox",
       "rows": "{{vms}} Gäste · {{hosts}} Knoten · {{clusters}} Cluster · {{datastores}} Speicher"
     }
   }

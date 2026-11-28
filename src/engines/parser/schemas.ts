@@ -8,7 +8,6 @@ import type {
   ProxmoxPartitionRow,
   ProxmoxTaskRow,
   StorageRow,
-  VMetaDataRow,
   VmNicRow,
   VmUsageRow,
   VPartitionRow,
@@ -80,8 +79,6 @@ export const GuestRowSchema: z.ZodType<GuestRow> = z.object({
   osTools: z.string().trim(),
   vmBiosUuid: z.string().trim(),
   vmInstanceUuid: z.string().trim(),
-  viSdkUuid: z.string().trim(),
-  viSdkServer: z.string().trim(),
   provisionedMib: MibSchema,
   inUseMib: MibSchema,
   // Empty allowed — the `[datastore] vm/vm.vmx` token is absent in some
@@ -161,16 +158,6 @@ export const VmNicRowSchema: z.ZodType<VmNicRow> = z.object({
   bridge: z.string().trim(),
   tag: z.number().int().nonnegative().nullable(),
   model: z.string().trim(),
-})
-
-export const VMetaDataRowSchema: z.ZodType<VMetaDataRow> = z.object({
-  entries: z.array(
-    z.object({
-      server: z.string(),
-      rvtoolsVersion: z.string().nullable(),
-      exportedTimestamp: z.string().nullable(),
-    }),
-  ),
 })
 
 /**

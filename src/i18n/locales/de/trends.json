@@ -18,6 +18,6 @@
   },
   "tooltip": {
     "date": "Erfassungsdatum: {{date}}",
-    "meta": "{{cluster}} / Proxmox {{version}}"
+    "meta": "{{cluster}}"
   }
 }

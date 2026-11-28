@@ -17,11 +17,8 @@ const snap = (): Snapshot =>
     fileSize: bytes(1),
     capturedAt: new Date('2026-01-01'),
     vCenterLabel: 'vc',
-    rvtoolsVersion: '4.7.1.4',
     parsedAt: new Date('2026-01-02'),
     source: 'proxmox',
-    viSdkUuid: null,
-    vMetaData: [],
     guests: [
       {
         vmName: 'web01',
@@ -37,8 +34,6 @@ const snap = (): Snapshot =>
         osTools: '',
         vmBiosUuid: '',
         vmInstanceUuid: 'i1',
-        viSdkUuid: '',
-        viSdkServer: '',
         guestType: 'qemu',
         provisionedMib: mib(0),
         inUseMib: mib(0),

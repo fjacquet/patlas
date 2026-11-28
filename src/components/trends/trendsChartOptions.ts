@@ -43,11 +43,7 @@ export const trendLineOption = (
         : fmtDate(point.date.toISOString(), locale),
     )
     const metaLines = point.metadata
-      .map((m) =>
-        copy.tooltipMeta
-          .replace('{{cluster}}', m.vCenterLabel)
-          .replace('{{version}}', m.rvtoolsVersion),
-      )
+      .map((m) => copy.tooltipMeta.replace('{{cluster}}', m.vCenterLabel))
       .join('<br/>')
     const rows = (arr as { seriesName?: string; value?: number }[])
       .map((s) => `${s.seriesName ?? ''}: ${s.value ?? ''}`)

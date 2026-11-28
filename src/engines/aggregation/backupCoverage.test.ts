@@ -20,8 +20,6 @@ const guest = (vmInstanceUuid: string, vmName = `vm-${vmInstanceUuid}`): GuestRo
   osTools: '',
   vmBiosUuid: '',
   vmInstanceUuid,
-  viSdkUuid: '',
-  viSdkServer: '',
   provisionedMib: MS,
   inUseMib: MS,
   path: '',
