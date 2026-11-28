@@ -9,7 +9,12 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import type { ExportKind, ExportRequest, ExportResponse } from '@/engines/export/types'
+import type {
+  ExportKind,
+  ExportLocale,
+  ExportRequest,
+  ExportResponse,
+} from '@/engines/export/types'
 import {
   selectActiveSnapshot,
   selectPlannedRatios,
@@ -91,7 +96,8 @@ export function useExport(): { run: (kind: ExportKind) => Promise<void>; busy: b
       const snapshots = selectSnapshots(st)
       const all = [...snapshots.values()]
       const planned = selectPlannedRatios(st)
-      const locale = (i18n.language?.startsWith('fr') ? 'fr' : 'en') as 'en' | 'fr'
+      const lang = i18n.language?.slice(0, 2)
+      const locale: ExportLocale = lang === 'fr' || lang === 'de' || lang === 'it' ? lang : 'en'
       const ext = kind === 'html' ? 'html' : 'pptx'
       const filename = exportFilename(active.vCenterLabel, snapshots.size, active.capturedAt, ext)
       const strings = buildExportStrings(

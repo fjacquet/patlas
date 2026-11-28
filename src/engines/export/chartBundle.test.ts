@@ -121,3 +121,11 @@ describe('storageTreemap', () => {
     )
   })
 })
+
+describe('export locales', () => {
+  const s = snap({})
+  const view = buildEstateView(mergeSnapshotsToEstate([s]), [s], MODE, TODAY)
+  it.each(['en', 'fr', 'de', 'it'] as const)('builds the shared charts for %s', (l) => {
+    expect(buildChartBundle(view, null, l).shared.storageTreemap).toBeDefined()
+  })
+})

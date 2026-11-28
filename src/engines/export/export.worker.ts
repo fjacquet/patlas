@@ -16,7 +16,7 @@ import { assembleHtml } from './html/assembleHtml'
 import { buildHtmlCharts } from './html/buildHtmlCharts'
 import { chartToSvg } from './html/renderCharts'
 import { chartSvgToPng } from './pptx/primitives/chartSvg'
-import type { ExportRequest, ExportResponse } from './types'
+import { BCP47, type ExportRequest, type ExportResponse } from './types'
 
 // PPT-01: render at print-grade resolution at the slide's 16:9 aspect
 // (13.333:7.5 ≈ 1.778). The old 560×360 PNG was upscaled into 12-inch
@@ -52,7 +52,7 @@ self.onmessage = async (e: MessageEvent<ExportRequest>) => {
     // the only place that has view counts + capture date + locale together
     // (engines stay pure; they receive final strings). Fixes the literal
     // `{{vcenters}}`/`{{captureDate}}` on the title slide + report footer.
-    const bcp47 = req.locale === 'fr' ? 'fr-FR' : 'en-US'
+    const bcp47 = BCP47[req.locale]
     const fmtN = (n: number): string =>
       Number.isFinite(n) ? n.toLocaleString(bcp47, { maximumFractionDigits: 0 }) : '—'
     const vars: Record<string, string> = {

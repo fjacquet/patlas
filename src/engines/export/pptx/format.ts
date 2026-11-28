@@ -14,7 +14,9 @@
  * (no literal non-ASCII / no control-char regex literal in source —
  * grep-gate + Biome `noControlCharactersInRegex` safety).
  */
-export type ExportLocale = 'en' | 'fr'
+import { BCP47, type ExportLocale } from '../types'
+
+export type { ExportLocale }
 
 const NARROW_NBSP = String.fromCharCode(0x202f)
 const NBSP = String.fromCharCode(0x00a0)
@@ -25,7 +27,7 @@ const EM_DASH = String.fromCharCode(0x2014)
  *  control-char regex literal, keeps Biome's lint clean. */
 const isControl = (cp: number): boolean => cp <= 0x1f || (cp >= 0x7f && cp <= 0x9f)
 
-const bcp47 = (l: ExportLocale): string => (l === 'fr' ? 'fr-FR' : 'en-US')
+const bcp47 = (l: ExportLocale): string => BCP47[l]
 
 /**
  * Replace every narrow-no-break space with the regular no-break space and
