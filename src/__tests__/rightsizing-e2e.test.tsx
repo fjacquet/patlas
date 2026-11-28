@@ -47,10 +47,7 @@ function makeProxmoxHosts(): NodeRow[] {
         memoryMib: mib(65_536),
         cpuRatio: 0.4,
         ramRatio: 0.5,
-        faultDomain: '',
         model: 'Dell PowerEdge R750',
-        vendor: 'Dell',
-        serialNumber: `SN-${cluster}-${h}`,
         esxVersion: '',
       })
     }

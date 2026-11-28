@@ -97,10 +97,7 @@ export const NodeRowSchema: z.ZodType<NodeRow> = z.object({
   cpuRatio: z.number().min(0).max(1.5),
   ramRatio: z.number().min(0).max(1.5),
   // Empty string allowed — most hosts carry no vSAN fault-domain tag.
-  faultDomain: z.string().trim(),
   model: z.string().trim(),
-  vendor: z.string().trim(),
-  serialNumber: z.string().trim(),
   esxVersion: z.string().trim(),
 })
 

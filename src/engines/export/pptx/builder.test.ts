@@ -62,10 +62,7 @@ const hostRow = (c: number): NodeRow => ({
   memoryMib: mib(524_288),
   cpuRatio: 0.4,
   ramRatio: 0.5,
-  faultDomain: '',
   model: '',
-  vendor: '',
-  serialNumber: '',
   esxVersion: '',
 })
 
@@ -403,23 +400,6 @@ describe('buildPptx — golden structural snapshot', () => {
     expect(exJob.view.clusterHealth.backups.jobCount).toBeGreaterThan(0)
     const abJob = await buildPptx(exJob.view, exJob.trends, strings, 'en')
     expect(slideCount(abJob)).toBe(11) // 10 baseline + 1 cluster health
-  })
-
-  it('P-HWID: a view with host serials adds exactly one physical-inventory slide', async () => {
-    const a = snap('a', 6, new Date('2026-01-01'))
-    const withSerials: Snapshot = {
-      ...a,
-      nodes: a.nodes.map((h, i) => ({ ...h, serialNumber: `SN-${i}` })),
-    }
-    const ex = buildExportView(withSerials, [withSerials], MODE, TODAY)
-    expect(ex.view.hosts.some((h) => h.serialNumber !== '')).toBe(true)
-    const ab = await buildPptx(ex.view, ex.trends, strings, 'en')
-    expect(slideCount(ab)).toBe(14) // 13 baseline + 1 physical inventory
-
-    // No serials anywhere ⇒ slide omitted (baseline).
-    const exNone = buildExportView(a, [a], MODE, TODAY)
-    expect(exNone.view.hosts.every((h) => h.serialNumber === '')).toBe(true)
-    expect(slideCount(await buildPptx(exNone.view, exNone.trends, strings, 'en'))).toBe(13)
   })
 
   it('D-01: a 50-cluster view yields exactly 50 cluster slides (no cap)', async () => {

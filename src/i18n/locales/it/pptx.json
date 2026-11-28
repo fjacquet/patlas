@@ -27,8 +27,12 @@
     "avgDisk": "Disco medio (media / mediana)"
   },
   "protection": {
-    "fsFill": { "more": "+ {{count}} altri montaggi oltre la soglia" },
-    "backupCoverage": { "more": "+ {{count}} altri ospiti senza backup" }
+    "fsFill": {
+      "more": "+ {{count}} altri montaggi oltre la soglia"
+    },
+    "backupCoverage": {
+      "more": "+ {{count}} altri ospiti senza backup"
+    }
   },
   "cluster": {
     "stretched": "Stretched",
@@ -94,17 +98,6 @@
     "clusters": "Cluster",
     "datastores": "Archiviazioni",
     "os": "Famiglia OS"
-  },
-  "physical": {
-    "title": "Inventario fisico — numero di serie / service tag",
-    "hosts": "Nodi",
-    "withSerial": "Nodi con numero di serie",
-    "colHost": "Nodo",
-    "colCluster": "Cluster",
-    "colSerial": "Numero di serie / Service tag",
-    "colModel": "Modello",
-    "colVendor": "Produttore",
-    "footer": "Fonte: Proxmox — nodo (Serial number / Service tag, Model, Vendor)"
   },
   "contention": {
     "title": "CPU Ready (allegato)"

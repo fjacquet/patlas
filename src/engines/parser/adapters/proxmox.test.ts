@@ -430,10 +430,7 @@ it('cluster avgCpuPct is non-zero when nodes have RRD-derived cpuRatio', () => {
       memoryMib: mib(32768),
       cpuRatio: 0.18, // from RRD
       ramRatio: 0.4,
-      faultDomain: '',
       model: '',
-      vendor: '',
-      serialNumber: '',
       esxVersion: '8.2',
     },
   ]

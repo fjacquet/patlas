@@ -46,10 +46,7 @@ function makeHosts(): NodeRow[] {
         memoryMib: mib(65_536),
         cpuRatio: 0.4,
         ramRatio: 0.5,
-        faultDomain: '',
         model: 'Supermicro SYS-6029P',
-        vendor: 'Supermicro',
-        serialNumber: `SN-${cluster}-${h}`,
         esxVersion: '',
       })
     }

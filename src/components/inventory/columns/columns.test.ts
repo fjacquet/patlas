@@ -88,23 +88,15 @@ describe('esxColumns (INV-03 — EstateView.hosts verbatim)', () => {
   })
 })
 
-describe('esxColumns — physical identity', () => {
-  it('exposes serialNumber, model and vendor columns', () => {
-    const ids = esxColumns.map((c) => c.id)
-    expect(ids).toContain('serialNumber')
-    expect(ids).toContain('model')
-    expect(ids).toContain('vendor')
-  })
-
-  it('makes all three visible by default', () => {
-    expect(esxDefaultVisible).toContain('serialNumber')
+describe('esxColumns — hardware identity', () => {
+  it('exposes a model column that is visible by default', () => {
+    expect(esxColumns.map((c) => c.id)).toContain('model')
     expect(esxDefaultVisible).toContain('model')
-    expect(esxDefaultVisible).toContain('vendor')
   })
 })
 
 describe('datastoreColumns (INV-04 — EstateView.datastores verbatim, scope-agnostic)', () => {
-  it('the key (NAA dedupe key) identity column is not hideable', () => {
+  it('the key (datastore dedupe key) identity column is not hideable', () => {
     const idCol = datastoreColumns.find((c) => c.id === 'key')
     expect(idCol).toBeDefined()
     expect(idCol?.enableHiding).toBe(false)
@@ -137,10 +129,7 @@ const host = (over: Partial<NodeRow>): NodeRow => ({
   memoryMib: mib(262_144),
   cpuRatio: 0.3,
   ramRatio: 0.5,
-  faultDomain: '',
   model: '',
-  vendor: '',
-  serialNumber: '',
   esxVersion: '',
   ...over,
 })

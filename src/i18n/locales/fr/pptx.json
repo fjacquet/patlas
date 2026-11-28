@@ -27,8 +27,12 @@
     "avgDisk": "Disque moy. (moyenne / médiane)"
   },
   "protection": {
-    "fsFill": { "more": "+ {{count}} montages supplémentaires au-dessus du seuil" },
-    "backupCoverage": { "more": "+ {{count}} autres invités sans sauvegarde" }
+    "fsFill": {
+      "more": "+ {{count}} montages supplémentaires au-dessus du seuil"
+    },
+    "backupCoverage": {
+      "more": "+ {{count}} autres invités sans sauvegarde"
+    }
   },
   "cluster": {
     "stretched": "Étendu",
@@ -94,17 +98,6 @@
     "clusters": "Clusters",
     "datastores": "Stockages",
     "os": "Familles d'OS"
-  },
-  "physical": {
-    "title": "Inventaire physique — n° de série / service tag",
-    "hosts": "Nœuds",
-    "withSerial": "Nœuds avec n° de série",
-    "colHost": "Nœud",
-    "colCluster": "Cluster",
-    "colSerial": "N° de série / Service tag",
-    "colModel": "Modèle",
-    "colVendor": "Constructeur",
-    "footer": "Source : Proxmox — nœud (Serial number / Service tag, Model, Vendor)"
   },
   "contention": {
     "title": "CPU Ready (annexe)"

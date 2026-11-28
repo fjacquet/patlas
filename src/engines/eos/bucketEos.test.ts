@@ -35,10 +35,7 @@ const host = (over: Partial<NodeRow>): NodeRow => ({
   memoryMib: mib(262_144),
   cpuRatio: 0.3,
   ramRatio: 0.5,
-  faultDomain: '',
   model: '',
-  vendor: '',
-  serialNumber: '',
   esxVersion: 'VMware ESXi 8.0.3 build-24674464',
   ...over,
 })

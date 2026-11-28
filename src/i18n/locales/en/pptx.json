@@ -27,8 +27,12 @@
     "avgDisk": "Avg disk (mean / median)"
   },
   "protection": {
-    "fsFill": { "more": "+ {{count}} more mounts over threshold" },
-    "backupCoverage": { "more": "+ {{count}} more guests without backup" }
+    "fsFill": {
+      "more": "+ {{count}} more mounts over threshold"
+    },
+    "backupCoverage": {
+      "more": "+ {{count}} more guests without backup"
+    }
   },
   "cluster": {
     "stretched": "Stretched",
@@ -94,17 +98,6 @@
     "clusters": "Clusters",
     "datastores": "Storages",
     "os": "OS family"
-  },
-  "physical": {
-    "title": "Physical inventory — serial / service tag",
-    "hosts": "Nodes",
-    "withSerial": "Nodes with serial",
-    "colHost": "Node",
-    "colCluster": "Cluster",
-    "colSerial": "Serial / Service tag",
-    "colModel": "Model",
-    "colVendor": "Vendor",
-    "footer": "Source: Proxmox — node (Serial number / Service tag, Model, Vendor)"
   },
   "contention": {
     "title": "CPU Ready (annex)"

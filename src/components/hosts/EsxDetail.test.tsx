@@ -24,9 +24,7 @@ const host = (): EsxAggregate =>
     maxCpuReadinessPercent: null,
     vmsAboveReadinessWarning: 0,
     readinessAvailable: false,
-    faultDomain: '',
     model: 'PowerEdge',
-    vendor: 'Dell',
     esxVersion: '8.0.0',
     poweredOnVms: 8,
   }) as unknown as EsxAggregate

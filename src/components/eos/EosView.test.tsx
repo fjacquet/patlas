@@ -64,10 +64,7 @@ const snap = (): Snapshot =>
         memoryMib: mib(65536),
         cpuRatio: 0.2,
         ramRatio: 0.3,
-        faultDomain: '',
         model: 'AMD EPYC 7302',
-        vendor: 'Supermicro',
-        serialNumber: 'SN12345',
         // esxVersion stores the raw parser field; EOS engine maps to pveVersion
         esxVersion: '8.2',
       },
