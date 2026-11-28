@@ -1,34 +1,63 @@
-import { useState } from 'react'
+import { type ComponentType, lazy, Suspense, useState } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import { Toaster } from 'sonner'
-import { ClusterHealthView } from './components/clusterhealth/ClusterHealthView'
 import { GlobalDashboard } from './components/dashboard/GlobalDashboard'
 import { ExportButtons } from './components/ExportButtons'
-import { EosView } from './components/eos/EosView'
 import { FallbackError } from './components/FallbackError'
-import { GovernanceView } from './components/governance/GovernanceView'
-import { HostsView } from './components/hosts/HostsView'
-import { InventoryView } from './components/inventory/InventoryView'
 import { LanguageToggle } from './components/LanguageToggle'
-import { MonsterVmView } from './components/monstervm/MonsterVmView'
-import { NetworkView } from './components/network/NetworkView'
 import { PrivacyBadge } from './components/PrivacyBadge'
-import { PlanningView } from './components/planning/PlanningView'
-import { ProtectionView } from './components/protection/ProtectionView'
-import { RightSizingView } from './components/rightsizing/RightSizingView'
-import { RrdHeadroomView } from './components/rrd/RrdHeadroomView'
-import { StorageGrowthView } from './components/rrd/StorageGrowthView'
 import { SnapshotListSidebar } from './components/SnapshotListSidebar'
-import { SnapshotSprawlView } from './components/snapshots/SnapshotSprawlView'
-import { StorageView } from './components/storage/StorageView'
-import { StorageContentView } from './components/storagecontent/StorageContentView'
 import { ThemeToggle } from './components/ThemeToggle'
-import { TrendsView } from './components/trends/TrendsView'
 import { UploadZone } from './components/UploadZone'
 import { type AppView, ViewToggle } from './components/ViewToggle'
 import { useSnapshotUpload } from './hooks/useSnapshotUpload'
 import { useTheme } from './hooks/useTheme'
 import { selectHasSnapshots, useSnapshotStore } from './store/snapshotStore'
+
+// Every view except the landing dashboard loads on first visit, keeping the initial
+// chunk under the bundle-size budget (scripts/check-bundle-size.mjs).
+const view = <T extends Record<string, ComponentType>>(
+  load: () => Promise<T>,
+  name: keyof T & string,
+) => lazy(() => load().then((m) => ({ default: m[name] as ComponentType })))
+
+const ClusterHealthView = view(
+  () => import('./components/clusterhealth/ClusterHealthView'),
+  'ClusterHealthView',
+)
+const EosView = view(() => import('./components/eos/EosView'), 'EosView')
+const GovernanceView = view(
+  () => import('./components/governance/GovernanceView'),
+  'GovernanceView',
+)
+const HostsView = view(() => import('./components/hosts/HostsView'), 'HostsView')
+const InventoryView = view(() => import('./components/inventory/InventoryView'), 'InventoryView')
+const MonsterVmView = view(() => import('./components/monstervm/MonsterVmView'), 'MonsterVmView')
+const NetworkView = view(() => import('./components/network/NetworkView'), 'NetworkView')
+const PlanningView = view(() => import('./components/planning/PlanningView'), 'PlanningView')
+const ProtectionView = view(
+  () => import('./components/protection/ProtectionView'),
+  'ProtectionView',
+)
+const RightSizingView = view(
+  () => import('./components/rightsizing/RightSizingView'),
+  'RightSizingView',
+)
+const RrdHeadroomView = view(() => import('./components/rrd/RrdHeadroomView'), 'RrdHeadroomView')
+const StorageGrowthView = view(
+  () => import('./components/rrd/StorageGrowthView'),
+  'StorageGrowthView',
+)
+const SnapshotSprawlView = view(
+  () => import('./components/snapshots/SnapshotSprawlView'),
+  'SnapshotSprawlView',
+)
+const StorageView = view(() => import('./components/storage/StorageView'), 'StorageView')
+const StorageContentView = view(
+  () => import('./components/storagecontent/StorageContentView'),
+  'StorageContentView',
+)
+const TrendsView = view(() => import('./components/trends/TrendsView'), 'TrendsView')
 
 function App() {
   const { resolved } = useTheme()
@@ -60,41 +89,43 @@ function App() {
                 <ViewToggle value={activeView} onChange={setActiveView} orientation="vertical" />
               }
             />
-            {activeView === 'inventory' ? (
-              <InventoryView />
-            ) : activeView === 'hosts' ? (
-              <HostsView />
-            ) : activeView === 'rrdheadroom' ? (
-              <RrdHeadroomView />
-            ) : activeView === 'storagegrowth' ? (
-              <StorageGrowthView />
-            ) : activeView === 'planning' ? (
-              <PlanningView />
-            ) : activeView === 'eos' ? (
-              <EosView />
-            ) : activeView === 'trends' ? (
-              <TrendsView />
-            ) : activeView === 'storage' ? (
-              <StorageView />
-            ) : activeView === 'network' ? (
-              <NetworkView />
-            ) : activeView === 'rightsizing' ? (
-              <RightSizingView />
-            ) : activeView === 'monstervm' ? (
-              <MonsterVmView />
-            ) : activeView === 'snapshots' ? (
-              <SnapshotSprawlView />
-            ) : activeView === 'storagecontent' ? (
-              <StorageContentView />
-            ) : activeView === 'clusterhealth' ? (
-              <ClusterHealthView />
-            ) : activeView === 'protection' ? (
-              <ProtectionView />
-            ) : activeView === 'governance' ? (
-              <GovernanceView />
-            ) : (
-              <GlobalDashboard />
-            )}
+            <Suspense fallback={<main className="flex-1" />}>
+              {activeView === 'inventory' ? (
+                <InventoryView />
+              ) : activeView === 'hosts' ? (
+                <HostsView />
+              ) : activeView === 'rrdheadroom' ? (
+                <RrdHeadroomView />
+              ) : activeView === 'storagegrowth' ? (
+                <StorageGrowthView />
+              ) : activeView === 'planning' ? (
+                <PlanningView />
+              ) : activeView === 'eos' ? (
+                <EosView />
+              ) : activeView === 'trends' ? (
+                <TrendsView />
+              ) : activeView === 'storage' ? (
+                <StorageView />
+              ) : activeView === 'network' ? (
+                <NetworkView />
+              ) : activeView === 'rightsizing' ? (
+                <RightSizingView />
+              ) : activeView === 'monstervm' ? (
+                <MonsterVmView />
+              ) : activeView === 'snapshots' ? (
+                <SnapshotSprawlView />
+              ) : activeView === 'storagecontent' ? (
+                <StorageContentView />
+              ) : activeView === 'clusterhealth' ? (
+                <ClusterHealthView />
+              ) : activeView === 'protection' ? (
+                <ProtectionView />
+              ) : activeView === 'governance' ? (
+                <GovernanceView />
+              ) : (
+                <GlobalDashboard />
+              )}
+            </Suspense>
           </div>
         ) : (
           <main className="flex flex-1 items-center justify-center p-8">
