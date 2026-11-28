@@ -263,3 +263,27 @@ describe('P-RS monsterThresholds slice', () => {
     expect(selectMonsterThresholds(useSnapshotStore.getState())).toEqual(DEFAULT_MONSTER_THRESHOLDS)
   })
 })
+
+describe('releaseRawRows', () => {
+  it('empties the large Proxmox row sets and flags the snapshot released', () => {
+    useSnapshotStore.getState().clearAll()
+    const row = {} as never
+    useSnapshotStore.getState().addSnapshot(
+      makeSnapshot('a', {
+        proxmoxTasks: [row],
+        proxmoxPartitions: [row],
+        proxmoxDisks: [row],
+        proxmoxStorageContent: [row],
+        proxmoxSnapshots: [row],
+      }),
+    )
+    useSnapshotStore.getState().releaseRawRows('a', null as never)
+    const s = useSnapshotStore.getState().snapshots.get('a')
+    expect(s?.rawReleased).toBe(true)
+    expect(s?.proxmoxTasks).toEqual([])
+    expect(s?.proxmoxPartitions).toEqual([])
+    expect(s?.proxmoxDisks).toEqual([])
+    expect(s?.proxmoxStorageContent).toEqual([])
+    expect(s?.proxmoxSnapshots).toEqual([])
+  })
+})

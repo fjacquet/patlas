@@ -186,6 +186,13 @@ export const useSnapshotStore = create<SnapshotState>((set) => ({
         rrdNodes: [],
         rrdStorage: [],
         rrdGuests: [],
+        // The other large per-guest/per-task row sets (tasks, partitions, disks,
+        // storage content, snapshots) — same GC rationale.
+        proxmoxSnapshots: [],
+        proxmoxStorageContent: [],
+        proxmoxPartitions: [],
+        proxmoxDisks: [],
+        proxmoxTasks: [],
         rawReleased: true,
         releasedAggregate,
       })
