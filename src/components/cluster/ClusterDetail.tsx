@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import {
   ActivityIcon,
   CpuIcon,
-  FileTextIcon,
   GaugeIcon,
   HardDriveIcon,
   MemoryIcon,
@@ -33,7 +32,6 @@ export function ClusterDetail({ detail, onBack }: ClusterDetailProps) {
   const { t, i18n } = useTranslation('rci')
   const loc = i18n.language
   const { aggregate: a, insights: o } = detail
-  const na = t('na')
 
   return (
     <main className="flex-1 overflow-y-auto p-8">
@@ -102,11 +100,6 @@ export function ClusterDetail({ detail, onBack }: ClusterDetailProps) {
             icon={<HardDriveIcon />}
             label={t('insights.inUse')}
             value={fmtInt(o.inUseMib as number, loc)}
-          />
-          <StatTile
-            icon={<FileTextIcon />}
-            label={t('insights.guestData')}
-            value={o.guestUsedMib === null ? na : fmtInt(o.guestUsedMib as number, loc)}
           />
         </TileSection>
 

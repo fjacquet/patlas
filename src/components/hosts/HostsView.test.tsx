@@ -53,7 +53,6 @@ const snapshot = (): Snapshot =>
       },
     ],
     storages: [],
-    vpartition: [],
     nodeInterfaces: [],
     vmNics: [],
     parseErrors: [],

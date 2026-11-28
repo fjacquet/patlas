@@ -34,7 +34,6 @@
     "usedStorage": "VM-Speicher belegt",
     "vmCapacity": "VM-Speicherkapazität",
     "inUse": "Zugesichert (MiB)",
-    "guestData": "Gastdaten (MiB)",
     "totalCores": "Physische Kerne gesamt",
     "totalMem": "Knoten-Arbeitsspeicher gesamt (MiB)",
     "power": {

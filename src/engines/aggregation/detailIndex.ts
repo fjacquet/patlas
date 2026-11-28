@@ -1,12 +1,7 @@
-import type {
-  DatastoreAggregate,
-  DatastoreDetailEntry,
-  VmDetailEntry,
-  VmPartitionEntry,
-} from '@/types/estate'
+import type { DatastoreAggregate, DatastoreDetailEntry, VmDetailEntry } from '@/types/estate'
 import type { GuestRow } from '@/types/guest'
-import type { StorageRow, VmNicRow, VPartitionRow } from '@/types/snapshot'
-import { fsOver, type ThresholdInput } from './thresholdFlags'
+import type { StorageRow, VmNicRow } from '@/types/snapshot'
+import type { ThresholdInput } from './thresholdFlags'
 import type { VsanRelinkResult } from './vsanRelink'
 
 /**
@@ -76,23 +71,10 @@ export const buildDatastoreDetail = (
   return out
 }
 
-export const buildVmDetail = (
-  merged: { guests: GuestRow[]; vpartition: VPartitionRow[]; vmNics?: VmNicRow[] },
-  thresholds: ThresholdInput,
-): Map<string, VmDetailEntry> => {
-  // Partitions grouped by VM name.
-  const partsByVm = new Map<string, VmPartitionEntry[]>()
-  for (const p of merged.vpartition) {
-    const list = partsByVm.get(p.vmName) ?? []
-    list.push({
-      disk: p.disk,
-      capacityMib: p.capacityMib,
-      consumedMib: p.consumedMib,
-      freeMib: p.freeMib,
-      flagged: fsOver(p.consumedMib as number, p.capacityMib as number, thresholds.fsUsedPct),
-    })
-    partsByVm.set(p.vmName, list)
-  }
+export const buildVmDetail = (merged: {
+  guests: GuestRow[]
+  vmNics?: VmNicRow[]
+}): Map<string, VmDetailEntry> => {
   // NIC attachments: map Proxmox VmNicRow → { bridge, tag } shape for the
   // per-VM detail view (bridge = Linux bridge name, e.g. vmbr0; tag = VLAN
   // tag as string or empty string when untagged). Deduped per VM.
@@ -124,7 +106,6 @@ export const buildVmDetail = (
       provisionedMib: vm.provisionedMib,
       inUseMib: vm.inUseMib,
       poweredOn: vm.poweredOn,
-      partitions: partsByVm.get(vm.vmName) ?? [],
       bridges: bridgesByVm.get(vm.vmName) ?? [],
       datastores: ds ? [ds] : [],
     })

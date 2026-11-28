@@ -221,7 +221,6 @@ const sharedLunSnapshot = (): Snapshot => ({
       clusterName: '',
     },
   ],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],

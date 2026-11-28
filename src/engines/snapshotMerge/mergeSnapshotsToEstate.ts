@@ -19,7 +19,6 @@ import type {
   Snapshot,
   StorageRow,
   VmNicRow,
-  VPartitionRow,
 } from '@/types'
 
 /**
@@ -36,7 +35,6 @@ export interface MergedEstate {
   storages: StorageRow[]
   /** Concatenated guest-disk partitions of the selected snapshots (P5
    *  guest-data). Empty when no vPartition sheet was present. */
-  vpartition: VPartitionRow[]
   /** Concatenated Proxmox node interface rows across selected snapshots
    *  (P5 — "Nodes Networks" sub-table of the Network sheet). Empty when the
    *  OPTIONAL Network sheet is absent — factual-degrade, never undefined. */
@@ -86,7 +84,6 @@ const EMPTY_MERGED: MergedEstate = {
   guests: [],
   nodes: [],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
   vmNics: [],
   proxmoxSnapshots: [],
@@ -136,7 +133,6 @@ export const mergeSnapshotsToEstate = (selected: Snapshot[]): MergedEstate => {
   const outVhost: NodeRow[] = selected.flatMap((snap) => snap.nodes)
 
   const outVdatastore: StorageRow[] = []
-  const outVpartition: VPartitionRow[] = []
   const outNodeInterfaces: NodeInterfaceRow[] = []
   const outVmNics: VmNicRow[] = []
   const outProxmoxSnapshots: ProxmoxSnapshotRow[] = []
@@ -155,7 +151,6 @@ export const mergeSnapshotsToEstate = (selected: Snapshot[]): MergedEstate => {
   const outProxmoxPoolMembers: ProxmoxPoolMemberRow[] = []
   for (const snap of selected) {
     for (const d of snap.storages) outVdatastore.push(d)
-    for (const p of snap.vpartition) outVpartition.push(p)
     // P5: Proxmox network arrays. `?? []` keeps the merge resilient to
     // Snapshot objects constructed before this phase landed.
     for (const ni of snap.nodeInterfaces ?? []) outNodeInterfaces.push(ni)
@@ -181,7 +176,6 @@ export const mergeSnapshotsToEstate = (selected: Snapshot[]): MergedEstate => {
     guests: outVinfo,
     nodes: outVhost,
     storages: outVdatastore,
-    vpartition: outVpartition,
     nodeInterfaces: outNodeInterfaces,
     vmNics: outVmNics,
     proxmoxSnapshots: outProxmoxSnapshots,

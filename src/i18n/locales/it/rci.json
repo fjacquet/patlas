@@ -34,7 +34,6 @@
     "usedStorage": "Storage VM utilizzato",
     "vmCapacity": "Capacità storage VM",
     "inUse": "Impegnato (MiB)",
-    "guestData": "Dati ospite (MiB)",
     "totalCores": "Totale core fisici",
     "totalMem": "Totale memoria nodo (MiB)",
     "power": {

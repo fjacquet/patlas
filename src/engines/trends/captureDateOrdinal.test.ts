@@ -22,7 +22,6 @@ const snap = (over: Partial<Snapshot> & { id: string }): Snapshot => ({
   proxmoxHaStatus: [],
   proxmoxBackupJobs: [],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],

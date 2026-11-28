@@ -1,13 +1,9 @@
 {
   "config": {
     "heading": "Soglie",
-    "fs": "Filesystem utilizzato %",
     "ds": "Archiviazione utilizzata %",
     "lu": "LU utilizzato %",
-    "echo": "Filesystem ≥ {{fs}}% · Archiviazione > {{ds}}% · LU > {{lu}}%"
-  },
-  "fs": {
-    "count": "{{count}} partizioni ≥ {{pct}}% utilizzate"
+    "echo": "Archiviazione > {{ds}}% · LU > {{lu}}%"
   },
   "ds": {
     "count": "{{count}} archiviazioni > {{pct}}% utilizzate"

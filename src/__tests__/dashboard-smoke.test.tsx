@@ -116,7 +116,6 @@ vi.mock('@/engines/parser', () => ({
       proxmoxHaStatus: [],
       proxmoxBackupJobs: [],
       storages: [],
-      vpartition: [],
       nodeInterfaces: [],
 
       vmNics: [],

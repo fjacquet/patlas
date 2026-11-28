@@ -19,7 +19,6 @@ const minimalSnapshot = (content: ProxmoxStorageContentRow[]): Snapshot => ({
   nodes: [],
   vmUsage: [],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],

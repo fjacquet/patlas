@@ -31,7 +31,6 @@ const makeSnapshot = (id: string, overrides: Partial<Snapshot> = {}): Snapshot =
     guests: [],
     nodes: [],
     storages: [],
-    vpartition: [],
     nodeInterfaces: [],
 
     vmNics: [],
@@ -176,24 +175,22 @@ describe('snapshotStore', () => {
 
   it('P9 thresholds: defaults to the RVTools-Analyser-class values (D-03)', () => {
     expect(selectThresholds(useSnapshotStore.getState())).toEqual(DEFAULT_THRESHOLDS)
-    expect(DEFAULT_THRESHOLDS).toEqual({ fsUsedPct: 90, dsUsedPct: 85, luUsedPct: 85 })
+    expect(DEFAULT_THRESHOLDS).toEqual({ dsUsedPct: 85, luUsedPct: 85 })
   })
 
   it('P9 thresholds: setThresholds REPLACES with a fresh object (Object.is fires)', () => {
     const before = selectThresholds(useSnapshotStore.getState())
     selectSetThresholds(useSnapshotStore.getState())({
-      fsUsedPct: 80,
       dsUsedPct: 75,
       luUsedPct: 70,
     })
     const after = selectThresholds(useSnapshotStore.getState())
-    expect(after).toEqual({ fsUsedPct: 80, dsUsedPct: 75, luUsedPct: 70 })
+    expect(after).toEqual({ dsUsedPct: 75, luUsedPct: 70 })
     expect(after).not.toBe(before)
   })
 
   it('P9 thresholds: clearAll restores the defaults (refresh == defaults)', () => {
     selectSetThresholds(useSnapshotStore.getState())({
-      fsUsedPct: 50,
       dsUsedPct: 50,
       luUsedPct: 50,
     })

@@ -4,6 +4,5 @@ export type {
   ParseError,
   Snapshot,
   StorageRow,
-  VPartitionRow,
 } from '@/types'
 export { parseInWorker } from './parseInWorker'

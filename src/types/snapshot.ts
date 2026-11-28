@@ -225,7 +225,6 @@ export interface Snapshot {
   proxmoxTasks?: ProxmoxTaskRow[]
   /** Proxmox storage rows from the report `Storages` sheet. */
   storages: StorageRow[]
-  vpartition: VPartitionRow[]
   /** Proxmox node interface rows from the "Network" sheet "Nodes Networks"
    *  sub-table. `[]` when the OPTIONAL Network sheet is absent — never
    *  undefined (P5 factual-degrade). */
@@ -315,15 +314,6 @@ export interface StorageRow {
    *  when the datastore is host-local / not cluster-attributed (the column
    *  IS present in real RVTools exports — never assume absent). */
   clusterName: string
-}
-
-/** A guest-disk partition row from the RVTools `vPartition` sheet. */
-export interface VPartitionRow {
-  vmName: string
-  disk: string
-  capacityMib: MiB
-  consumedMib: MiB
-  freeMib: MiB
 }
 
 /**

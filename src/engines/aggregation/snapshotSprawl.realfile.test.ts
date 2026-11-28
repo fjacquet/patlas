@@ -41,7 +41,6 @@ describe('snapshotSprawl acceptance (real Proxmox report)', () => {
         proxmoxHaStatus: bundle.proxmoxHaStatus,
         proxmoxBackupJobs: bundle.proxmoxBackupJobs,
         storages: bundle.storages,
-        vpartition: [],
         nodeInterfaces: [],
 
         vmNics: [],

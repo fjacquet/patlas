@@ -49,7 +49,6 @@ describe('topology tree acceptance (real report)', () => {
       proxmoxHaStatus: bundle.proxmoxHaStatus,
       proxmoxBackupJobs: bundle.proxmoxBackupJobs,
       storages: bundle.storages,
-      vpartition: [],
       nodeInterfaces: bundle.nodeInterfaces,
       vmNics: bundle.vmNics,
       parseErrors: bundle.warnings,

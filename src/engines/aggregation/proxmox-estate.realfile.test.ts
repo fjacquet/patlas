@@ -39,7 +39,6 @@ describe('proxmox estate-totals acceptance (real report)', () => {
       proxmoxHaStatus: bundle.proxmoxHaStatus,
       proxmoxBackupJobs: bundle.proxmoxBackupJobs,
       storages: bundle.storages,
-      vpartition: [],
       nodeInterfaces: [],
 
       vmNics: [],

@@ -48,5 +48,4 @@ export type {
   StorageRole,
   StorageRow,
   VmNicRow,
-  VPartitionRow,
 } from './snapshot'

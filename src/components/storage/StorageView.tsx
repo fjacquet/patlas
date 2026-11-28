@@ -190,8 +190,6 @@ export function StorageView() {
 
           {/* Factual threshold counts (D-04) — no verdict, no colour. */}
           <p className="text-[12px] font-normal text-slate-500 dark:text-slate-400">
-            {tA('fs.count', { count: view.flags.counts.fs, pct: thresholds.fsUsedPct })}
-            {' · '}
             {tA('ds.count', { count: view.flags.counts.ds, pct: thresholds.dsUsedPct })}
             {' · '}
             {tA('lu.count', { count: view.flags.counts.lu, pct: thresholds.luUsedPct })}

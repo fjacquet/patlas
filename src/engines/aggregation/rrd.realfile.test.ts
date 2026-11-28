@@ -37,7 +37,6 @@ describe('RRD analytics acceptance (real report)', () => {
       proxmoxHaStatus: bundle.proxmoxHaStatus,
       proxmoxBackupJobs: bundle.proxmoxBackupJobs,
       storages: bundle.storages,
-      vpartition: [],
       nodeInterfaces: bundle.nodeInterfaces,
       vmNics: bundle.vmNics,
       rrdNodes: bundle.rrdNodes,

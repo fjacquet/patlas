@@ -34,7 +34,6 @@
     "usedStorage": "Stockage VM utilisé",
     "vmCapacity": "Capacité stockage VM",
     "inUse": "Engagé (Mio)",
-    "guestData": "Données invité (Mio)",
     "totalCores": "Total cœurs physiques",
     "totalMem": "Total mémoire nœud (Mio)",
     "power": {

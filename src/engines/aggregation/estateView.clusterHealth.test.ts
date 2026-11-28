@@ -18,7 +18,6 @@ const minimalSnapshot = (haStatus: ProxmoxHaStatusRow[]): Snapshot => ({
   nodes: [],
   vmUsage: [],
   storages: [],
-  vpartition: [],
   nodeInterfaces: [],
 
   vmNics: [],

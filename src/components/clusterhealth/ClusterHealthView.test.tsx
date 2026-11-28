@@ -24,7 +24,6 @@ const snapshot = (
     nodes: [],
     vmUsage: [],
     storages: [],
-    vpartition: [],
     nodeInterfaces: [],
 
     vmNics: [],

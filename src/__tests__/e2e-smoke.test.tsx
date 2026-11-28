@@ -85,7 +85,6 @@ vi.mock('@/engines/parser', () => ({
       proxmoxHaStatus: [],
       proxmoxBackupJobs: [],
       storages: [],
-      vpartition: [],
       nodeInterfaces: [],
 
       vmNics: [],
@@ -162,7 +161,6 @@ describe('Proxmox end-to-end smoke: drop → parse → render', () => {
       proxmoxHaStatus: [],
       proxmoxBackupJobs: [],
       storages: [],
-      vpartition: [],
       nodeInterfaces: [],
 
       vmNics: [],
