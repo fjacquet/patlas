@@ -9,7 +9,7 @@
  * values, and white chart panels — so the deck reads like the app, not a
  * default-white text dump.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'
 import { addChartImage } from '../primitives/chartSvg'
 import { PPTX_COLORS } from '../primitives/colors'
@@ -20,7 +20,7 @@ const CONTENT_W = SLIDE.w - M * 2
 
 /** Page background + the navy header band with the gold factual rule and a
  *  white title (+ optional subtitle). Returns the y where content starts. */
-export function addHeader(s: PptxGenJS.Slide, title: string, subtitle?: string): number {
+export function addHeader(s: PptxGenJS.PresSlide, title: string, subtitle?: string): number {
   s.background = { color: PPTX_COLORS.pageBg }
   s.addShape('rect', {
     x: 0,
@@ -72,7 +72,7 @@ export interface Kpi {
 
 /** A row of surface KPI cards (label + big mono tabular value). Auto-widths
  *  across the content area. Returns the y below the row. */
-export function addKpiRow(s: PptxGenJS.Slide, cards: ReadonlyArray<Kpi>, y: number): number {
+export function addKpiRow(s: PptxGenJS.PresSlide, cards: ReadonlyArray<Kpi>, y: number): number {
   if (cards.length === 0) return y
   const gap = 0.2
   const w = (CONTENT_W - gap * (cards.length - 1)) / cards.length
@@ -123,7 +123,7 @@ export interface Box {
  *  a pre-rasterized PNG chart. Falls back to a factual "—" note when no
  *  chart is available (never a blank frame). */
 export function addChartPanel(
-  s: PptxGenJS.Slide,
+  s: PptxGenJS.PresSlide,
   png: Uint8Array | undefined,
   box: Box,
   caption?: string,
@@ -175,7 +175,7 @@ export function addChartPanel(
 }
 
 /** Plain factual body line (e.g. the "no DR scenario" note). */
-export function addNote(s: PptxGenJS.Slide, text: string, y: number): void {
+export function addNote(s: PptxGenJS.PresSlide, text: string, y: number): void {
   s.addText(pptxSafeFormat(text), {
     x: M,
     y,
@@ -193,7 +193,7 @@ export function addNote(s: PptxGenJS.Slide, text: string, y: number): void {
  *  substitution happens in the slide). Muted + italic so it reads as metadata,
  *  not data. */
 export function addMoreFooter(
-  s: PptxGenJS.Slide,
+  s: PptxGenJS.PresSlide,
   label: string,
   remainder: number,
   locale: ExportLocale,

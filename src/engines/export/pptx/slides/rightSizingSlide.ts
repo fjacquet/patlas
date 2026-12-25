@@ -9,7 +9,7 @@
  * The deck summarizes (counts); the per-VM list lives in the web Right-sizing
  * view and its CSV export.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EstateSizing } from '@/engines/aggregation'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

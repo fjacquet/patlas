@@ -1,7 +1,7 @@
 /** Phase 18 — inventory summary: KPI cards + a NAMED OS-family breakdown
  *  line (the donut alone had no legend — "missing text") above the donut.
  *  Factual counts, brand-free. */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EstateView } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

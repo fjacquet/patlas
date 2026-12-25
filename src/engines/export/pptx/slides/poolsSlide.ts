@@ -2,7 +2,7 @@
  * Pack C — Resource pools slide: KPI band (pool count / total members) +
  * native table of pool → member breakdown. Factual, no editorial verbs.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { PoolsPosture } from '@/engines/aggregation/governance'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

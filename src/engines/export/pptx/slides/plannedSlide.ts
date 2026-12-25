@@ -5,7 +5,7 @@
  * (navy/gold/grey), factual, no editorial verbs. "—" note when plannedView
  * is null.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EstateView } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxMemMib, pptxNumber } from '../format'

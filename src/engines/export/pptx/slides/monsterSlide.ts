@@ -4,7 +4,7 @@
  * resvg trap only affects rasterized chart images) + a thresholds caption.
  * Brand-free, factual, neutral measurement against user-editable lines.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { MonsterEstate } from '@/engines/aggregation'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

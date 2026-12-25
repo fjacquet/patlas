@@ -5,7 +5,7 @@
  * is not growing / already full (never fabricated). Brand-free, factual,
  * neutral — no verdict colour, no editorial verb, no numbers in i18n strings.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { RrdStorageGrowth } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

@@ -3,7 +3,7 @@
  * risky cache modes. KPI band + native pptxgenjs tables.
  * Brand-free, factual, neutral. No editorial verbs, no numbers in strings.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { DiskHygiene } from '@/engines/aggregation/diskHygiene'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

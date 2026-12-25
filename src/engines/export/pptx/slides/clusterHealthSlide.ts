@@ -6,7 +6,7 @@
  * Brand-free, factual, neutral measurement. No editorial verbs, no numbers
  * embedded in i18n strings.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { ClusterHealth } from '@/engines/aggregation/clusterHealth'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

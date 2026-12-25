@@ -5,7 +5,7 @@
  * vertical-stack overlap structurally impossible. Brand-free, factual, neutral.
  * No editorial verbs, no numbers in strings.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { BackupCoverage } from '@/engines/aggregation/backupCoverage'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

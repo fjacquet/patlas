@@ -8,7 +8,7 @@
  * line, and a source-provenance footer. Pure & sync. Factual, no editorial
  * verbs.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { ClusterAggregate } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

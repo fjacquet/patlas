@@ -1,4 +1,4 @@
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import { describe, expect, it, vi } from 'vitest'
 import type { AvgVmSize } from '@/engines/aggregation/avgVmSize'
 import { cores, ghz, mib } from '@/engines/units'
@@ -73,7 +73,7 @@ describe('addOverviewSlide', () => {
     const slide = {
       addText: vi.fn(),
       addShape: vi.fn(),
-    } as unknown as PptxGenJS.Slide
+    } as unknown as PptxGenJS.PresSlide
     const addSlideSpy = vi.spyOn(pptx, 'addSlide').mockReturnValue(slide)
 
     addOverviewSlide(pptx, data, strings, 'en')

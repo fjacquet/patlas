@@ -8,7 +8,7 @@
  * — so a single dropped file still produces a trends slide. The builder calls
  * this whenever `trends` is non-null OR `headroom.timeline` is non-empty.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { RrdHeadroom, TrendSeries } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber } from '../format'

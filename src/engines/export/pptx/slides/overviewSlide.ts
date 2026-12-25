@@ -3,7 +3,7 @@
  *  ("missing text") and the CPU/RAM gauges rendered giant + verdict-colored
  *  (off-brand) and were redundant with the Avg CPU/Mem cards — both dropped
  *  for readable text. Pure, factual, brand-free. */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { AvgVmSize } from '@/engines/aggregation/avgVmSize'
 import type { GlobalSummary, OperationalInsights, OsBreakdown } from '@/types/estate'
 import type { ExportStrings } from '../../types'

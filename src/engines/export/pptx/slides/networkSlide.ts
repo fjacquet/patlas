@@ -7,7 +7,7 @@
  *  renders blank and the browser export worker throws), so the diagram MUST
  *  be a PNG like every other chart.
  *  When absent a Proxmox-correct factual note is shown instead. */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { NetworkRollup } from '@/engines/aggregation/network'
 import type { ExportStrings } from '../../types'
 import type { ExportLocale } from '../format'
