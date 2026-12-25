@@ -3,7 +3,7 @@
  * ACL entries / root accounts) + two native tables (users, tokens). Factual,
  * no editorial verbs.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { AccessPosture } from '@/engines/aggregation/governance'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

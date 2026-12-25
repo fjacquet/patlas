@@ -8,7 +8,7 @@ patlas is a 100 % client-side web app that turns one or more Proxmox VE cluster 
 
 ### Constraints
 
-- **Tech stack:** React 19 · TypeScript (strict) · Vite 8 · Tailwind v4 · Zustand 5 · react-i18next · Zod · SheetJS (`xlsx@0.20.3` from official tarball, **not** the CVE-affected npm package) · pptxgenjs 4 · Biome · Vitest + @testing-library/react · Apache ECharts via `echarts-for-react` (SVG renderer everywhere, tree-shaken). Match vsizer.
+- **Tech stack:** React 19 · TypeScript (strict) · Vite 8 · Tailwind v4 · Zustand 5 · react-i18next · Zod · SheetJS (`xlsx@0.20.3` from official tarball, **not** the CVE-affected npm package) · pptxgenjs-plus 4 · Biome · Vitest + @testing-library/react · Apache ECharts via `echarts-for-react` (SVG renderer everywhere, tree-shaken). Match vsizer.
 - **Engineering principles (binding):** **KISS**, **DRY**, **functional programming**. No premature abstractions, no class hierarchies for domain logic, no copy-paste between phases. Engines are pure functions; the Zustand store holds inputs only; `useEstateView` is the one place `useMemo` lives. If two phases would compute the same thing, the second imports from the first.
 - **Privacy invariant:** no fetch ships workbook bytes; no telemetry of parsed contents; no `localStorage` of dataset rows. Refresh = data gone.
 - **Deploy target:** GitHub Pages static site at `fjacquet.github.io/patlas/` (same CI shape as vsizer: typecheck → lint → test → build → deploy).
@@ -37,7 +37,7 @@ patlas is a 100 % client-side web app that turns one or more Proxmox VE cluster 
 | SheetJS (xlsx) | `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` | cv4pve-report `.xlsx` parsing | The **only** correct install channel. See "What NOT to Use" — the npm `xlsx` package is stuck at 0.18.5 and carries CVE-2024-22363 (ReDoS). 0.20.3 is the current CDN release; no 0.20.4 has shipped as of 2026-05-15 and there are no open CVEs against 0.20.3. |
 | Apache ECharts | `^6.0.0` | Charting engine (treemap, sunburst, heatmap, calendar, gauge, bar, line, pie, area, radial) | Resolved during Phase-2 research to v6 (GA 2025-07-30; tree-shaking + `SVGRenderer` import paths unchanged from v5). Shipped in Phase 2. See "Charting decision" section below. Tree-shake via `echarts/core` + per-chart-type imports + `SVGRenderer`, ~150–300 KB gzipped. |
 | `echarts-for-react` | `^3.0.6` | Thin React wrapper around ECharts | The de-facto React binding; declares `echarts ^6.0.0` in peerDependencies. Use the core entry (`echarts-for-react/lib/core`) with tree-shaken `echarts.use([...])`; supports `opts={{ renderer: 'svg' }}` which is the keystone of the HTML report export plan. |
-| pptxgenjs | `^4.0.1` | PPTX export | Still the only credible browser-side PPTX generator in 2026. 4.0.1 was the only 4.x release and remains the current version; mature, no known CVEs. vsizer's PPTX engine in `engines/export/pptx/` is reusable. |
+| pptxgenjs-plus | `^4.4.2` | PPTX export | Fork of pptxgenjs with the same API and no `image-size` dependency (replaced pptxgenjs 4.0.1). vsizer's PPTX engine in `engines/export/pptx/` is reusable. |
 | react-i18next | `^17.0.8` | i18n (FR · EN · DE · IT) | vsizer's setup translated 1:1. DE/IT shipped 2026-05-25; technical terms pending native review. |
 | i18next | `^26.2.0` | i18n core | Lockstep with react-i18next. |
 | i18next-browser-languagedetector | `^8.2.1` | Locale detection | Same chain (`?lang=` → localStorage → navigator → `fr` fallback). Note: a `patlas-lang` localStorage key is allowed (it stores a locale code, not dataset rows — does not breach the privacy invariant). |
@@ -79,7 +79,7 @@ patlas is a 100 % client-side web app that turns one or more Proxmox VE cluster 
 | Server/static SVG output | needed for HTML report | not designed for it | possible | possible | only with Plotly's server bundle | **first-class — `renderer: 'svg'` + `renderToSVGString`** |
 
 - Always use the tree-shaking import path (`echarts/core`), never `import * as echarts from 'echarts'`. Register only the charts and components you use.
-- Pick the **SVG renderer**, not Canvas. Canvas is faster for >10k points; patlas's per-cluster cardinality is in the hundreds-to-low-thousands, well within SVG's comfort zone. SVG is what makes the HTML report export trivial and what keeps charts crisp in the exported PPTX (pptxgenjs can embed SVG paths or rasterize cleanly).
+- Pick the **SVG renderer**, not Canvas. Canvas is faster for >10k points; patlas's per-cluster cardinality is in the hundreds-to-low-thousands, well within SVG's comfort zone. SVG is what makes the HTML report export trivial and what keeps charts crisp in the exported PPTX (pptxgenjs-plus can embed SVG paths or rasterize cleanly).
 - Wrap `<ReactECharts>` in a thin `<Chart>` component that injects the SVG renderer and a project-wide theme so every chart inherits the Midnight Executive palette tokens defined in CSS.
 
 ### HTML report export decision (the second key new choice)

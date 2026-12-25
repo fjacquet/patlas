@@ -5,7 +5,7 @@
  * rasterized chart images). Brand-free, factual, neutral — no verdict colour,
  * no editorial verb, no numbers embedded in i18n strings.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { RrdHeadroom } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

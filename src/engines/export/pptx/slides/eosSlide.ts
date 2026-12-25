@@ -5,7 +5,7 @@
  * no font loaded, so axis/value labels vanished. Native shapes+text always
  * render. Brand-free (navy bars). Factual.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EosProjection } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

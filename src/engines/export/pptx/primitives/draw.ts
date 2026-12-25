@@ -6,10 +6,10 @@
  * neutral ink/grey. These DRAW onto a slide (vsizer style), distinct from the
  * legacy spec-builder `progressBar`/`kpiCard` (kept, unused).
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import { PPTX_COLORS } from './colors'
 
-type Slide = PptxGenJS.Slide
+type Slide = PptxGenJS.PresSlide
 
 const clamp01 = (n: number): number => (Number.isFinite(n) ? Math.max(0, Math.min(n, 1)) : 0)
 

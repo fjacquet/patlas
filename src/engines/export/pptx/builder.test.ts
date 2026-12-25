@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import { describe, expect, it } from 'vitest'
 import type { BackupCoverage } from '@/engines/aggregation/backupCoverage'
 import type { FsFillRisk, FsRiskRow } from '@/engines/aggregation/fsFillRisk'

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import { describe, expect, it, vi } from 'vitest'
 import { chartSvgToPng } from '../primitives/chartSvg'
 import { addNetworkSlide } from './networkSlide'
@@ -40,7 +40,7 @@ describe('addNetworkSlide', () => {
       addImage: vi.fn(),
       addText: vi.fn(),
       addShape: vi.fn(),
-    } as unknown as PptxGenJS.Slide
+    } as unknown as PptxGenJS.PresSlide
     const addSlideSpy = vi.spyOn(pptx, 'addSlide').mockReturnValue(slide)
 
     addNetworkSlide(pptx, await tinyPng(), strings, 'en')
@@ -61,7 +61,7 @@ describe('addNetworkSlide', () => {
       addImage: vi.fn(),
       addText: vi.fn(),
       addShape: vi.fn(),
-    } as unknown as PptxGenJS.Slide
+    } as unknown as PptxGenJS.PresSlide
     const addSlideSpy = vi.spyOn(pptx, 'addSlide').mockReturnValue(slide)
 
     addNetworkSlide(pptx, null, strings, 'en')
@@ -78,7 +78,7 @@ describe('addNetworkSlide', () => {
       addImage: vi.fn(),
       addText: vi.fn(),
       addShape: vi.fn(),
-    } as unknown as PptxGenJS.Slide
+    } as unknown as PptxGenJS.PresSlide
     const addSlideSpy = vi.spyOn(pptx, 'addSlide').mockReturnValue(slide)
 
     addNetworkSlide(pptx, new Uint8Array(0), strings, 'en')
@@ -115,7 +115,7 @@ describe('addNetworkSlide', () => {
       addImage: vi.fn(),
       addText: vi.fn(),
       addShape: vi.fn(),
-    } as unknown as PptxGenJS.Slide
+    } as unknown as PptxGenJS.PresSlide
     const addSlideSpy = vi.spyOn(pptx, 'addSlide').mockReturnValue(slide)
 
     const png = await tinyPng()
@@ -134,7 +134,7 @@ describe('addNetworkSlide', () => {
       addImage: vi.fn(),
       addText: vi.fn(),
       addShape: vi.fn(),
-    } as unknown as PptxGenJS.Slide
+    } as unknown as PptxGenJS.PresSlide
     const addSlideSpy = vi.spyOn(pptx, 'addSlide').mockReturnValue(slide)
 
     addNetworkSlide(pptx, null, strings, 'en')

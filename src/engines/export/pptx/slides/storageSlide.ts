@@ -6,7 +6,7 @@
  * Used comes from the Storages sheet — never the always-zero per-VM "Disk
  * Usage GB". Brand-free (navy/gold/grey).
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EstateView } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxMemMib, pptxNumber, pptxSafeFormat } from '../format'

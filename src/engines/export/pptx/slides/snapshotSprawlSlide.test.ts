@@ -1,4 +1,4 @@
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import { describe, expect, it } from 'vitest'
 import type { SnapshotSprawl } from '@/engines/aggregation/snapshotSprawl'
 import { addSnapshotSprawlSlide } from './snapshotSprawlSlide'

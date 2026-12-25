@@ -5,7 +5,7 @@
  * affects rasterized chart images). Brand-free, factual, neutral measurement.
  * No VMware tokens, no editorial verbs, no numbers embedded in i18n strings.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { SnapshotSprawl } from '@/engines/aggregation/snapshotSprawl'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxMemMib, pptxNumber, pptxSafeFormat } from '../format'

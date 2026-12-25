@@ -5,7 +5,7 @@
  * (hosts / VMs / physical GHz / physical RAM / mean CPU %). No client logo, no
  * editorial tagline. Pure: strings injected.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'
 import { PPTX_COLORS } from '../primitives/colors'
