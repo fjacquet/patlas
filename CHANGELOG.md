@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-30
+
+### Changed
+
+- Lockfile refresh; the dev-only `minimatch` moves to 11.0.31 (GHSA-p9q2-3w37-w9wr).
+
 ## [3.3.0] - 2026-12-30
 
 ### Security
