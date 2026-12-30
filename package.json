@@ -44,7 +44,6 @@
     "zustand": "^5.1.1"
   },
   "overrides": {
-    "size-sensor": "1.0.3",
     "workbox-build": {
       "glob": "^14.0.9"
     }
