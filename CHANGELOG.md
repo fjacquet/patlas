@@ -7,10 +7,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-30
+
 ### Security
 
 - Renewed the `xlsx` osv-scanner waivers (GHSA-4r6h-8v6p-xvw6, GHSA-5pgg-2g8v-p4x9) to 2027-02-11; SheetJS
   still ships 0.20.3 as newest, so no upgrade exists. ADR-0016 updated.
+
+### Changed
+
+- Dropped the `size-sensor` override: npm has unpublished the malicious versions (MAL-2026-4153).
 
 ## [3.2.4] - 2026-10-24
 
