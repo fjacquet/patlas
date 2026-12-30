@@ -71,7 +71,8 @@ Each waiver lives in `osv-scanner.toml` and MUST mirror an entry here (same
 MAL-2026-4153 (size-sensor) was withdrawn on 2026-07-26: OSV replaced the
 `introduced: 0`/no-fixed range with an explicit versions list
 (1.0.4 / 1.1.4 / 1.2.4), so it stopped matching the pinned 1.0.3. The
-`overrides` pin remains in place.
+`overrides` pin was dropped on 2026-12-30: npm has unpublished the three
+malicious versions, and 1.0.3 is again the newest version the range can reach.
 
 **`overrides` policy:** when a transitive dependency's semver range would permit a known-malicious version, hard-pin the clean version via `overrides` (defense beyond the lockfile) AND waive the over-matching advisory — never waive without pinning.
 
